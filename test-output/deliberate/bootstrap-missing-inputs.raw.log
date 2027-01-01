@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "name": "MANIFEST_INPUT_MISSING",
+    "message": "missing required installation inputs: AGENTS.md, harness-manifest.yaml, MANIFEST.sha256, locks/python-requirements.txt, locks/node/package-lock.json"
+  },
+  "install_report": "install_report.json"
+}

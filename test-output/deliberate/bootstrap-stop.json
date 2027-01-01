@@ -1,0 +1,18 @@
+{
+  "trigger_id": "INSTALL_BOOTSTRAP_FAILURE",
+  "evidence_paths": [
+    "install_report.json",
+    "bootstrap.log"
+  ],
+  "exact_question": "Bootstrap installation probe failed (MANIFEST_INPUT_MISSING): missing required installation inputs: AGENTS.md, harness-manifest.yaml, MANIFEST.sha256, locks/python-requirements.txt, locks/node/package-lock.json. Fix the named capability or provide an approved pinned alternative?",
+  "options": [
+    {
+      "id": "fix-and-retry",
+      "label": "Fix the named capability and retry bootstrap"
+    },
+    {
+      "id": "keep-blocked",
+      "label": "Keep installation and creative rendering blocked"
+    }
+  ]
+}

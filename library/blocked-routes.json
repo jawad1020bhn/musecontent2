@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "routes": [
+    {
+      "route": "alexmacflai/openbars-assets",
+      "status": "blocked_rights_evidence",
+      "commit": "94f61b448d0659d8d63e49f692bae576c9f77f77",
+      "evidence": [
+        "library/blocked/openbars-README.md",
+        "library/blocked/openbars-assets-releases.json"
+      ],
+      "reason": "The site describes a public CC0 music collection, but the release manifest has no per-track license or creator rights fields. Per the installation audit, do not seed or use these tracks without track-level clearance.",
+      "probe": {
+        "path": "releases/2023/11/20231122.mp3",
+        "blob": "85e1ee6b6a60a1ab79d11b0ce3d1df522e919202",
+        "bytes": 2045760,
+        "sha256": "2c8c33f76ad1a190d7d9fff74a2211aadcad1fcdc17acfffd17b4160ea4564fc",
+        "disposition": "temporary probe only; not seeded"
+      }
+    },
+    {
+      "route": "mge372585-png/kenney-audio-packs",
+      "status": "blocked_provenance_and_pin",
+      "reason": "Candidate mirror archive was branch-unpinned and provenance was not verified; no audio seeded.",
+      "archive_sha256": "dfed73a195a6abc0c9ffd44279bb7c5006b63444becd41ea8a164ae4eb21c285"
+    },
+    {
+      "route": "Boyquotes/kenney-sci-fi-sounds-for-godot",
+      "status": "blocked_provenance",
+      "reason": "CC0 repository metadata was found but mirror provenance was not independently confirmed; no audio seeded."
+    }
+  ],
+  "decision": "Six sat0oshi SFX are seeded from commit-pinned CC0 metadata. Music is not seeded. Creative assembly must stop for licensed music rather than shipping silent-by-default or using blocked routes."
+}

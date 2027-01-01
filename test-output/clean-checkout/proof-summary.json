@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "0b9d89ade71ec59b11faef62f0707d8bf457e6ab",
+  "initial_state": {
+    "git_status_clean": true,
+    "absent_before_install": [
+      ".tools",
+      "install_report.json",
+      "bootstrap.log",
+      "probes",
+      "test-output"
+    ]
+  },
+  "creative_video_started": false,
+  "commands": [
+    {
+      "id": "bootstrap-install",
+      "command": "python3 kernel/bootstrap.py --install",
+      "exit_code": 0,
+      "raw_log": "raw/bootstrap-install.raw.log",
+      "report": "install_report.json",
+      "report_sha256": "86b4f376f39c360c00ba73ea6b8cad7f9141bc34437899c9e53c3988007ca725"
+    },
+    {
+      "id": "unit-tests",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "raw_log": "raw/unit-tests.raw.log"
+    },
+    {
+      "id": "manifest-verify",
+      "command": "python3 kernel/verify.py",
+      "exit_code": 0,
+      "raw_output": "raw/manifest-verify.raw.json"
+    },
+    {
+      "id": "bootstrap-gate",
+      "command": "python3 scripts/check_gates.py --stage BOOTSTRAP --run-dir /tmp/arena-clean-checkout",
+      "exit_code": 0,
+      "raw_output": "raw/bootstrap-gate.raw.json"
+    },
+    {
+      "id": "motionsmith-proxy",
+      "command": "MOTION_MAX_SAMPLES=2 node kernel/motionsmith_probe.mjs --root .tools/probes/motionsmith-piece --out probes/motionsmith-proxy.png --time 1.0",
+      "exit_code": 0,
+      "raw_log": "raw/motionsmith-proxy.raw.log",
+      "output": "probes/motionsmith-proxy.png",
+      "output_sha256": "ece62e4e7863f18165c2173e8c244bf884a231dc3c2ccb69910a165accbfbba6",
+      "seconds_per_frame": 3.047,
+      "video_created": false
+    },
+    {
+      "id": "motionmaxxing-gate",
+      "command": "python3 scripts/check_gates.py --stage CRITIC --run-dir /tmp/arena-clean-checkout/runs/installation-proof-empty",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "raw_output": "raw/motionmaxxing-gate.raw.json",
+      "status": "blocked_no_independent_raw_critic_output",
+      "gate_ok": false
+    }
+  ],
+  "motionmaxxing": {
+    "executable_scripts_vendored": false,
+    "raw_critic_output_present": false,
+    "score_assigned": false,
+    "reason": "The checkout contains documentation/references only; no independent raw MotionMaxxing critic output was invented or substituted."
+  },
+  "library": {
+    "ledger_rows": 8,
+    "seeded_sfx": 6,
+    "seeded_music": 0,
+    "blocked_routes": "library/blocked-routes.json"
+  },
+  "notes": "The CRITIC gate failure is deliberate fail-closed evidence, not a passed creative gate. No full render, generated audio, voice, self-approval, or self-score was performed."
+}

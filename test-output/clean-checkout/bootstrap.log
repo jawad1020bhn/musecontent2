@@ -1,0 +1,349 @@
+
+=== BOOTSTRAP 2027-01-01T14:48:18Z install=True ===
+$ /usr/bin/python3 /tmp/arena-clean-checkout/kernel/verify.py
+{
+  "ok": true,
+  "errors": []
+}
+
+[exit=0]
+$ /usr/bin/python3 -m venv /tmp/arena-clean-checkout/.tools/venv
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/bin/python -m pip install --no-deps --disable-pip-version-check --requirement /tmp/arena-clean-checkout/locks/python-requirements.txt
+Collecting imageio-ffmpeg==0.8.2
+  Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl (68.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 276.5 MB/s eta 0:00:00
+Collecting ffprobe-binaries-only==0.1.2
+  Downloading ffprobe_binaries_only-0.1.2-py3-none-any.whl (58.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.9/58.9 MB 239.3 MB/s eta 0:00:00
+Collecting brotli==1.2.1
+  Downloading brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 236.1 MB/s eta 0:00:00
+Installing collected packages: brotli, imageio-ffmpeg, ffprobe-binaries-only
+Successfully installed brotli-1.2.1 ffprobe-binaries-only-0.1.2 imageio-ffmpeg-0.8.2
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/bin/python -m pip freeze
+brotli==1.2.1
+ffprobe-binaries-only==0.1.2
+imageio-ffmpeg==0.8.2
+
+[exit=0]
+$ /usr/local/bin/npm ci --prefix /tmp/arena-clean-checkout/.tools/node --ignore-scripts --no-audit --no-fund --cache /tmp/arena-clean-checkout/.tools/npm-cache
+
+added 26 packages in 7s
+npm notice
+npm notice New major version of npm available! 10.9.8 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+[exit=0]
+$ /usr/local/bin/npm ls --prefix /tmp/arena-clean-checkout/.tools/node --depth=0
+musecontent2-install@1.0.0 /tmp/arena-clean-checkout/.tools/node
+├── @sparticuz/chromium@158.0.1
+└── puppeteer-core@26.3.0
+
+
+[exit=0]
+{"api.github.com": {"status": 200, "url": "https://api.github.com/", "reachable": true}}
+{"codeload.github.com": {"status": 200, "url": "https://codeload.github.com/", "reachable": true}}
+{"files.pythonhosted.org": {"status": 404, "url": "https://files.pythonhosted.org/", "reachable": true, "error": "HTTP Error 404: Not Found"}}
+{"github.com": {"status": 200, "url": "https://github.com/", "reachable": true}}
+{"pypi.org": {"status": 200, "url": "https://pypi.org/", "reachable": true}}
+{"registry.npmjs.org": {"status": 200, "url": "https://registry.npmjs.org/", "reachable": true}}
+$ /usr/bin/python3 -V
+Python 3.11.2
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/bin/python -V
+Python 3.11.2
+
+[exit=0]
+$ /usr/local/bin/node --version
+v22.22.3
+
+[exit=0]
+$ /usr/local/bin/npm --version
+10.9.8
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/bin/python -c '
+import json
+import shutil
+import sysconfig
+from pathlib import Path
+from importlib.metadata import distribution
+import imageio_ffmpeg
+ffmpeg = Path(imageio_ffmpeg.get_ffmpeg_exe())
+candidates = []
+try:
+    dist = distribution("ffprobe-binaries-only")
+    candidates.append(Path(dist.locate_file("ffprobe_binaries_only/bin/ffprobe")))
+except Exception:
+    pass
+purelib = Path(sysconfig.get_paths()["purelib"])
+package = purelib / "ffprobe_binaries_only"
+if package.exists():
+    candidates.extend(package.rglob("ffprobe"))
+candidates.append(Path(shutil.which("ffprobe") or ""))
+ffprobe = next((str(path) for path in candidates if str(path) and path.is_file()), "")
+print(json.dumps({"ffmpeg": str(ffmpeg), "ffprobe": ffprobe, "purelib": str(purelib)}))
+'
+{"ffmpeg": "/tmp/arena-clean-checkout/.tools/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "ffprobe": "/tmp/arena-clean-checkout/.tools/venv/lib/python3.11/site-packages/ffprobe_binaries_only/bin/ffprobe", "purelib": "/tmp/arena-clean-checkout/.tools/venv/lib/python3.11/site-packages"}
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -version
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+libavutil      61.  1.102 / 61.  1.102
+libavcodec     63.  1.102 / 63.  1.102
+libavformat    63.  1.102 / 63.  1.102
+libavdevice    63.  1.102 / 63.  1.102
+libavfilter    12.  1.102 / 12.  1.102
+libswscale     10.  1.102 / 10.  1.102
+libswresample   7.  1.102 /  7.  1.102
+
+Exiting with exit code 0
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -buildconf
+
+  configuration:
+    --prefix=/ffbuild/prefix
+    --pkg-config-flags=--static
+    --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu-
+    --arch=x86_64
+    --target-os=linux
+    --enable-gpl
+    --enable-version3
+    --disable-debug
+    --enable-iconv
+    --enable-zlib
+    --enable-libxml2
+    --enable-libsoxr
+    --enable-openssl
+    --enable-libvmaf
+    --enable-libxcb
+    --enable-xlib
+    --enable-fontconfig
+    --enable-libharfbuzz
+    --enable-libfreetype
+    --enable-libfribidi
+    --enable-vulkan
+    --enable-libdav1d
+    --enable-libvorbis
+    --enable-librav1e
+    --enable-librsvg
+    --enable-libpulse
+    --enable-gmp
+    --enable-lzma
+    --enable-liblcevc-dec
+    --enable-opencl
+    --enable-amf
+    --enable-libaom
+    --enable-avisynth
+    --enable-chromaprint
+    --enable-libdavs2
+    --enable-libdvdread
+    --enable-libdvdnav
+    --disable-libfdk-aac
+    --enable-ffnvcodec
+    --enable-cuda-llvm
+    --enable-frei0r
+    --enable-libgme
+    --enable-libkvazaar
+    --enable-libaribb24
+    --enable-libaribcaption
+    --enable-libass
+    --enable-libbluray
+    --enable-libjxl
+    --enable-libmp3lame
+    --enable-libopus
+    --enable-libplacebo
+    --enable-librist
+    --enable-libssh
+    --enable-libtheora
+    --enable-libvpx
+    --enable-libwebp
+    --enable-libzmq
+    --enable-lv2
+    --enable-libvpl
+    --enable-openal
+    --enable-liboapv
+    --enable-libopencore-amrnb
+    --enable-libopencore-amrwb
+    --enable-libopenh264
+    --enable-libopenjpeg
+    --enable-libopenmpt
+    --enable-librubberband
+    --disable-schannel
+    --enable-sdl2
+    --enable-libsnappy
+    --enable-libsrt
+    --enable-libsvtav1
+    --enable-libtwolame
+    --enable-libuavs3d
+    --enable-libdrm
+    --enable-vaapi
+    --enable-libvidstab
+    --enable-libvvenc
+    --disable-whisper
+    --enable-libx264
+    --enable-libx265
+    --enable-libxavs2
+    --enable-libxvid
+    --enable-libzimg
+    --enable-libzvbi
+    --extra-cflags=-DLIBTWOLAME_STATIC
+    --extra-cxxflags=
+    --extra-libs='-lgomp -ldl'
+    --extra-ldflags=-pthread
+    --extra-ldexeflags=
+    --cc=x86_64-ffbuild-linux-gnu-gcc
+    --cxx=x86_64-ffbuild-linux-gnu-g++
+    --ar=x86_64-ffbuild-linux-gnu-gcc-ar
+    --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib
+    --nm=x86_64-ffbuild-linux-gnu-gcc-nm
+    --extra-version=20260930
+
+Exiting with exit code 0
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/lib/python3.11/site-packages/ffprobe_binaries_only/bin/ffprobe -version
+ffprobe version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2024 the FFmpeg developers
+built with gcc 8 (Debian 8.3.0-6)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+libavutil      59.  8.100 / 59.  8.100
+libavcodec     61.  3.100 / 61.  3.100
+libavformat    61.  1.100 / 61.  1.100
+libavdevice    61.  1.100 / 61.  1.100
+libavfilter    10.  1.100 / 10.  1.100
+libswscale      8.  1.100 /  8.  1.100
+libswresample   5.  1.100 /  5.  1.100
+libpostproc    58.  1.100 / 58.  1.100
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/bin/python /tmp/arena-clean-checkout/scripts/prepare_chromium.py
+{"ok": true, "libraries": "/tmp/arena-clean-checkout/.tools/chromium/lib", "archive": "/tmp/arena-clean-checkout/.tools/node/node_modules/@sparticuz/chromium/bin/al2023.tar.br"}
+
+[exit=0]
+$ /usr/local/bin/node /tmp/arena-clean-checkout/kernel/probe.mjs /tmp/arena-clean-checkout/probes/chromium-proof.png
+{
+  "ok": true,
+  "gpu": {
+    "webgl": true,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "arabic_measured_width": 309.52813720703125,
+  "loaded_fonts": {
+    "Archivo": true,
+    "Fraunces": true,
+    "JetBrains Mono": true,
+    "Noto Sans Arabic": true
+  },
+  "chrome": "/tmp/arena-clean-checkout/.tools/tmp/chromium",
+  "screenshot": "/tmp/arena-clean-checkout/probes/chromium-proof.png",
+  "screenshot_sha256": "d227ac0bb351c1831b56c8e73e0b5f39515237f06b42964a8edabaafff9f42f0",
+  "screenshot_bytes": 27764,
+  "page_errors": [],
+  "requested_fonts": [
+    {
+      "family": "Archivo",
+      "file": "/tmp/arena-clean-checkout/skills/motionsmith/templates/fonts/Archivo-VF.ttf"
+    },
+    {
+      "family": "Fraunces",
+      "file": "/tmp/arena-clean-checkout/skills/motionsmith/templates/fonts/Fraunces-VF.ttf"
+    },
+    {
+      "family": "JetBrains Mono",
+      "file": "/tmp/arena-clean-checkout/skills/motionsmith/templates/fonts/JetBrainsMono-VF.ttf"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "/tmp/arena-clean-checkout/library/assets/NotoSansArabic.ttf"
+    }
+  ]
+}
+
+[exit=0]
+$ /tmp/arena-clean-checkout/.tools/venv/bin/python /tmp/arena-clean-checkout/skills/motionsmith/scripts/new_piece.py /tmp/arena-clean-checkout/.tools/probes/motionsmith-piece --format reel --fps 30 --duration 3 --title 'INSTALL PROBE' --audio forbidden
+{
+  "created": true,
+  "piece": "/tmp/arena-clean-checkout/.tools/probes/motionsmith-piece",
+  "format": "reel",
+  "recipe": null,
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration_s": 3.0,
+  "next": [
+    "python -I /tmp/arena-clean-checkout/skills/motionsmith/scripts/validate_plan.py \"/tmp/arena-clean-checkout/.tools/probes/motionsmith-piece/plan.json\"",
+    "node /tmp/arena-clean-checkout/skills/motionsmith/scripts/determinism_check.mjs --root \"/tmp/arena-clean-checkout/.tools/probes/motionsmith-piece\"",
+    "node /tmp/arena-clean-checkout/skills/motionsmith/scripts/sample_frames.mjs --root \"/tmp/arena-clean-checkout/.tools/probes/motionsmith-piece\" --out \"/tmp/arena-clean-checkout/.tools/probes/motionsmith-piece/preview/walk\" --every 0.5"
+  ],
+  "errors": []
+}
+
+[exit=0]
+$ /usr/local/bin/node /tmp/arena-clean-checkout/kernel/motionsmith_probe.mjs --root /tmp/arena-clean-checkout/.tools/probes/motionsmith-piece --out /tmp/arena-clean-checkout/probes/motionsmith-frame.png --time 1.0
+{
+  "ok": true,
+  "renderer": "MotionSmith Stage.run / vendored new_piece.py / pinned thin Puppeteer host",
+  "root": "/tmp/arena-clean-checkout/.tools/probes/motionsmith-piece",
+  "output": "/tmp/arena-clean-checkout/probes/motionsmith-frame.png",
+  "time": 1,
+  "frame": 30,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "requested_samples": 2,
+  "motion_samples": "≥ px/3 per frame, 1–2",
+  "seconds_per_frame": 3.195,
+  "screenshot_bytes": 1908065,
+  "screenshot_sha256": "ece62e4e7863f18165c2173e8c244bf884a231dc3c2ccb69910a165accbfbba6",
+  "chrome": "/tmp/arena-clean-checkout/.tools/tmp/chromium",
+  "gpu": {
+    "webgl": true,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "motionConfig": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 90,
+    "duration": 3,
+    "shutter_degrees": 270,
+    "samples": "≥ px/3 per frame, 1–2",
+    "hdr": true,
+    "draft": true,
+    "fonts": [
+      {
+        "font": "800 200px \"Archivo\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, Roboto, \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif",
+        "loaded": true
+      }
+    ]
+  },
+  "page_errors": [],
+  "video_created": false
+}
+
+[exit=0]
+BOOTSTRAP_OK {"status": "ready", "seconds_per_frame": 3.195}

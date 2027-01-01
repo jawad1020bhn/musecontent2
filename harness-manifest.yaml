@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "stack": {
+    "motionsmith": {
+      "repository": "https://github.com/manuvegax/motionsmith",
+      "commit": "831b461b2cd0c083a0c421d4a2b98f713857114d",
+      "archive_sha256": "1aa73f472aa2bc506da4f63ef5b1c18b7aa3a339179fafc0f44bc43266694f97"
+    },
+    "motionmaxxing": {
+      "repository": "https://github.com/Tejashmakwana/motionmaxxing",
+      "commit": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+      "archive_sha256": "942a1a49c9521d218b54faf02d0b8aca1f17d131a6568710ea83521423fa2130"
+    },
+    "gsap": {
+      "version": "3.12.5",
+      "skills_commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "archive_sha256": "87a6a1c7f9bd6342af8713709c96e5c8057aef57590f1ba808b18fc8742c34cc"
+    },
+    "puppeteer-core": "26.3.0",
+    "@sparticuz/chromium": "158.0.1",
+    "ffmpeg": {
+      "route": "pypi:imageio-ffmpeg==0.8.2",
+      "package": "imageio-ffmpeg",
+      "version": "0.8.2",
+      "required_build_flags": ["--enable-libass", "--enable-libx264"]
+    },
+    "ffprobe": {
+      "route": "pypi:ffprobe-binaries-only==0.1.2",
+      "package": "ffprobe-binaries-only",
+      "version": "0.1.2"
+    },
+    "python_requirements": "locks/python-requirements.txt",
+    "node_lock": "locks/node/package-lock.json"
+  },
+  "stage_graph": "kernel/stages.json",
+  "creative_render_authorized": false,
+  "notes": "JSON-compatible YAML keeps the manifest parseable by the stdlib-only kernel. Installation probes are not creative-render authorization."
+}

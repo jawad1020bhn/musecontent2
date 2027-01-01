@@ -1,0 +1,5 @@
+# Exact runtime pins used by kernel/bootstrap.py.
+# Installed only into .tools/venv; no system or global Python writes.
+imageio-ffmpeg==0.8.2
+ffprobe-binaries-only==0.1.2
+brotli==1.2.1

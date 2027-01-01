@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "stage": "BOOTSTRAP",
+  "results": [
+    {
+      "check": "required_artifacts",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "check": "check_manifest",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "check": "check_install_probes",
+      "pass": true,
+      "errors": []
+    }
+  ]
+}

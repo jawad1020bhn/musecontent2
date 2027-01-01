@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "scenes": [
+    {
+      "scene": "example-a",
+      "t_start": 0,
+      "t_end": 1,
+      "beat": "EXAMPLE_ONLY"
+    },
+    {
+      "scene": "example-b",
+      "t_start": 1,
+      "t_end": 2,
+      "beat": "EXAMPLE_ONLY"
+    },
+    {
+      "scene": "example-c",
+      "t_start": 2,
+      "t_end": 3,
+      "beat": "EXAMPLE_ONLY"
+    },
+    {
+      "scene": "example-d",
+      "t_start": 3,
+      "t_end": 4,
+      "beat": "EXAMPLE_ONLY"
+    }
+  ]
+}

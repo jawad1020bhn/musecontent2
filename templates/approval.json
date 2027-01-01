@@ -1,0 +1,13 @@
+{
+  "approver": "director",
+  "stage": "first_frame",
+  "approved_paths": [
+    "04-design/first-frame.png"
+  ],
+  "approved_sha256": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "decision": "approve",
+  "notes": "EXAMPLE_ONLY self-approval; replace with human approval",
+  "approved_at": "2027-01-01T00:00:00Z"
+}

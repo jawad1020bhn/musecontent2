@@ -1,0 +1,3 @@
+
+=== BOOTSTRAP 2027-01-01T14:47:53Z install=True ===
+BOOTSTRAP_FAILED {"name": "MANIFEST_INPUT_MISSING", "message": "missing required installation inputs: AGENTS.md, harness-manifest.yaml, MANIFEST.sha256, locks/python-requirements.txt, locks/node/package-lock.json"}

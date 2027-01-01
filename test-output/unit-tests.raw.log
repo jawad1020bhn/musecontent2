@@ -1,0 +1,16 @@
+test_missing_lockfile_is_not_silently_ignored (test_installation.InstallationFailureTest.test_missing_lockfile_is_not_silently_ignored) ... ok
+test_missing_manifest_inputs_stop_with_named_report (test_installation.InstallationFailureTest.test_missing_manifest_inputs_stop_with_named_report) ... ok
+test_audio_lock_checks_each_file_against_ledger (test_kernel.KernelIntegrationTest.test_audio_lock_checks_each_file_against_ledger) ... ok
+test_bootstrap_gate_rejects_missing_probe_png (test_kernel.KernelIntegrationTest.test_bootstrap_gate_rejects_missing_probe_png) ... ok
+test_example_only_artifact_fails_placeholder_gate (test_kernel.KernelIntegrationTest.test_example_only_artifact_fails_placeholder_gate) ... ok
+test_init_preserves_approved_brief_and_allows_adjacent_stage (test_kernel.KernelIntegrationTest.test_init_preserves_approved_brief_and_allows_adjacent_stage) ... ok
+test_missing_audio_evidence_fails_assembly_gate (test_kernel.KernelIntegrationTest.test_missing_audio_evidence_fails_assembly_gate) ... ok
+test_missing_critic_receipt_fails_critic_gate (test_kernel.KernelIntegrationTest.test_missing_critic_receipt_fails_critic_gate) ... ok
+test_missing_human_approval_fails_design_gate (test_kernel.KernelIntegrationTest.test_missing_human_approval_fails_design_gate) ... ok
+test_stage_skip_is_rejected (test_kernel.KernelIntegrationTest.test_stage_skip_is_rejected) ... ok
+test_tampered_receipt_is_rejected (test_kernel.KernelIntegrationTest.test_tampered_receipt_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.196s
+
+OK
