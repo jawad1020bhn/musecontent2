@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approver",
+    "stage",
+    "approved_paths",
+    "approved_sha256",
+    "decision",
+    "notes",
+    "approved_at"
+  ],
+  "properties": {
+    "approver": {
+      "type": "string",
+      "enum": [
+        "human"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "style",
+        "first_frame",
+        "publish"
+      ]
+    },
+    "approved_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "approved_sha256": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "minItems": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "reject"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

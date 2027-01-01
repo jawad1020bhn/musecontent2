@@ -1,0 +1,10 @@
+{
+  "name": "motionsmith",
+  "repo": "https://github.com/manuvegax/motionsmith",
+  "commit_sha": "831b461b2cd0c083a0c421d4a2b98f713857114d",
+  "sha256": "3c75786b41531692a25d227c135497a190550deff465028ae5f80a6fd79a0226",
+  "licence": "MIT",
+  "source_archive": "codeload zipball",
+  "retrieved_at": "2027-01-01",
+  "vendored_scope": "LICENSE, THIRD_PARTY.md, README.md, SKILL.md, install.py, references/, scripts/, templates/, profiles/ (excludes examples/, companions/)"
+}

@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "topic",
+    "format_id",
+    "duration_s",
+    "platform",
+    "caption_language",
+    "width",
+    "height"
+  ],
+  "properties": {
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format_id": {
+      "type": "string",
+      "enum": [
+        "data_map",
+        "ranking"
+      ]
+    },
+    "duration_s": {
+      "type": "number",
+      "minimum": 15,
+      "maximum": 15
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "shorts",
+        "reels",
+        "tiktok"
+      ]
+    },
+    "caption_language": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "en"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1080,
+      "maximum": 1080
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1920,
+      "maximum": 1920
+    }
+  }
+}

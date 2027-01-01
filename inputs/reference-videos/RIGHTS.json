@@ -1,0 +1,8 @@
+{
+  "note": "Three craft-exemplar videos vendored from Tejashmakwana/motionmaxxing docs/media at commit 8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c (Apache-2.0 repo; reference/teardown only, no assets copied). Same-topic competitor references require user provision or allowlisted access; see 02-research/benchmark.json deviations.",
+  "files": {
+    "cluely-comparison.mp4": "1e300199e04ad9b7291d20670ab4c97ba14a732244edcef00857b6010ef18d9c",
+    "spotify-comparison.mp4": "b81ed0e0be6b52de77fa39e090a5b8bf65498f279e32ca2d29359cfb223e4994",
+    "wispr-comparison.mp4": "218f3b57fbccc3a21d3e5e05afbc56acbc457a8fcbbbc958faee936c59ca0cff"
+  }
+}
