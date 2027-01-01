@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "world": "dark",
+  "palette": {
+    "accent": "EXAMPLE_ONLY"
+  },
+  "type_scale_px": {
+    "title": 72
+  },
+  "spacing": [
+    8,
+    16,
+    24
+  ],
+  "safe_zones": {
+    "x": 80,
+    "y": 220,
+    "width": 850,
+    "height": 1220
+  },
+  "motion": {
+    "ease": "EXAMPLE_ONLY"
+  }
+}

@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import struct
+import zlib
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -32,15 +34,13 @@ class KernelIntegrationTest(unittest.TestCase):
         (self.root / "harness-manifest.yaml").write_text(json.dumps({
             "schema_version": "1.0", "creative_render_authorized": False,
         }), encoding="utf-8")
-        (self.root / "install_report.json").write_text(json.dumps({
-            "status": "ready", "ffprobe": "/bin/false",
-        }), encoding="utf-8")
-        (self.root / "bootstrap.log").write_text("ready\n", encoding="utf-8")
+        (self.root / "bootstrap.log").write_text("ready\nBOOTSTRAP_OK fixture\n", encoding="utf-8")
         self._make_reference_videos()
         (self.root / "library").mkdir()
         (self.root / "library" / "ledger.json").write_text(json.dumps({
             "version": "1.0", "items": [],
         }), encoding="utf-8")
+        self._write_bootstrap_fixture()
         self._write_manifest()
         self._git("init", "-q")
         self._git("config", "user.email", "tests@example.invalid")
@@ -77,6 +77,77 @@ class KernelIntegrationTest(unittest.TestCase):
             path.write_bytes(("reference:" + name).encode())
             files[name] = digest(path)
         (folder / "RIGHTS.json").write_text(json.dumps({"files": files}), encoding="utf-8")
+
+    @staticmethod
+    def _png(width: int = 1080, height: int = 1920) -> bytes:
+        """Small valid grayscale PNG fixture; no browser is needed for unit tests."""
+        def chunk(kind: bytes, data: bytes) -> bytes:
+            return (struct.pack(">I", len(data)) + kind + data
+                    + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF))
+        header = struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0)
+        scanlines = b"".join(b"\x00" + b"\x00" * width for _ in range(height))
+        return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+                + chunk(b"IDAT", zlib.compress(scanlines, 9)) + chunk(b"IEND", b""))
+
+    def _write_bootstrap_fixture(self) -> None:
+        tools = self.root / ".tools"
+        (tools / "node" / "node_modules").mkdir(parents=True)
+        for name in ("ffmpeg", "ffprobe"):
+            path = tools / name
+            path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            path.chmod(0o755)
+        probes = self.root / "probes"
+        probes.mkdir()
+        chromium_png = self._png()
+        frame_png = self._png()
+        (probes / "chromium-proof.png").write_bytes(chromium_png)
+        (probes / "motionsmith-frame.png").write_bytes(frame_png)
+        chromium = {
+            "ok": True, "gpu": {"webgl": True}, "arabic_measured_width": 100,
+            "loaded_fonts": {name: True for name in
+                             ("Archivo", "Fraunces", "JetBrains Mono", "Noto Sans Arabic")},
+            "screenshot": "probes/chromium-proof.png",
+            "screenshot_sha256": digest(probes / "chromium-proof.png"),
+            "screenshot_bytes": len(chromium_png),
+        }
+        frame = {
+            "ok": True, "video_created": False, "requested_samples": 2,
+            "seconds_per_frame": 0.25, "gpu": {"webgl": True}, "page_errors": [],
+            "time": 1, "fps": 30, "frame": 30, "width": 1080, "height": 1920,
+            "output": "probes/motionsmith-frame.png",
+            "screenshot_sha256": digest(probes / "motionsmith-frame.png"),
+            "screenshot_bytes": len(frame_png),
+        }
+        (probes / "chromium-probe.stdout.json").write_text(json.dumps(chromium), encoding="utf-8")
+        (probes / "motionsmith-frame.stdout.json").write_text(json.dumps(frame), encoding="utf-8")
+        font_rows = []
+        for name, notice in (("Archivo-VF.ttf", "OFL-Archivo.txt"),
+                             ("Fraunces-VF.ttf", "OFL-Fraunces.txt"),
+                             ("JetBrainsMono-VF.ttf", "OFL-JetBrainsMono.txt"),
+                             ("NotoSansArabic.ttf", "OFL-NotoSansArabic.txt")):
+            font = self.root / "library" / "assets" / name
+            font.parent.mkdir(parents=True, exist_ok=True)
+            font.write_bytes(("fixture font:" + name).encode())
+            license_path = self.root / "library" / "licenses" / notice
+            license_path.parent.mkdir(parents=True, exist_ok=True)
+            license_path.write_text("fixture OFL notice", encoding="utf-8")
+            font_rows.append({"file": font.relative_to(self.root).as_posix(),
+                              "sha256": digest(font),
+                              "license_notice": license_path.relative_to(self.root).as_posix()})
+        hosts = {name: {"reachable": True} for name in
+                 ("github.com", "codeload.github.com", "api.github.com",
+                  "registry.npmjs.org", "pypi.org", "files.pythonhosted.org")}
+        report = {
+            "status": "ready", "ffmpeg": str(tools / "ffmpeg"), "ffprobe": str(tools / "ffprobe"),
+            "node_modules": str(tools / "node" / "node_modules"),
+            "media": {"ffmpeg": {"buildconf": "--enable-libass --enable-libx264"}},
+            "hosts": hosts,
+            "probe_results": {name: True for name in
+                              ("manifest", "hosts", "python", "node", "ffmpeg", "ffprobe",
+                               "chromium", "fonts", "motionsmith_single_frame")},
+            "chromium": chromium, "motionsmith": frame, "fonts": font_rows,
+        }
+        (self.root / "install_report.json").write_text(json.dumps(report), encoding="utf-8")
 
     def _write_manifest(self) -> None:
         covered_files = {"AGENTS.md", "README.md", "harness-manifest.yaml"}
@@ -196,6 +267,21 @@ class KernelIntegrationTest(unittest.TestCase):
         result = self.kernel("lock", "--run-dir", str(self.run_dir),
                              "--audio", str(paths["music"]), expected=2)
         self.assertIn("not licensed/provided", result.stderr)
+
+    def test_example_only_artifact_fails_placeholder_gate(self) -> None:
+        self.init_run()
+        state = self.state()
+        state["stage"] = "CONCEPT"
+        self.save_state(state)
+        (self.run_dir / "03-script" / "script.md").write_text("EXAMPLE_ONLY", encoding="utf-8")
+        result = self.gate("CONCEPT", expected=1)
+        self.assertIn("placeholder text", result.stdout)
+
+    def test_bootstrap_gate_rejects_missing_probe_png(self) -> None:
+        self.init_run()
+        (self.root / "probes" / "chromium-proof.png").unlink()
+        result = self.gate("BOOTSTRAP", expected=1)
+        self.assertIn("probe PNG missing", result.stdout)
 
     def test_missing_critic_receipt_fails_critic_gate(self) -> None:
         self.init_run()

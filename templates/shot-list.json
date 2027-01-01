@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "shots": [
+    {
+      "scene": "example-title",
+      "shot_code": "S04",
+      "composition": "title-card",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "hold",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-next",
+      "shot_code": "S01",
+      "composition": "wide",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "replace",
+      "motion_verb": "move",
+      "text_words": [
+        "replace"
+      ],
+      "duration_s": 1,
+      "real_asset_seconds": 0
+    }
+  ]
+}

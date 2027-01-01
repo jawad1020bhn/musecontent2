@@ -18,8 +18,8 @@ from schema import validate_named
 
 HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 COVERED_FOLDERS = (
-    "kernel", "skills", "locks", "scripts", "knowledge", "library",
-    "inputs/reference-videos", "tests",
+    "kernel", "skills", "locks", "scripts", "tests", "agents",
+    "templates", "prompts", "library", "inputs/reference-videos",
 )
 COVERED_FILES = (
     "AGENTS.md", "README.md", "harness-manifest.yaml",

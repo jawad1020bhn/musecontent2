@@ -6,6 +6,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 
 from run import (ROOT, creative_render_authorized, load_state, read_receipts, sha256,
@@ -46,6 +47,136 @@ def check_manifest(run: Path) -> list[str]:
         data = read_json(report)
         if not isinstance(data, dict) or data.get("status") != "ready":
             errors.append("bootstrap is not ready: " + json.dumps(data.get("blockers", data.get("status")), ensure_ascii=False))
+    return errors
+
+
+def _installation_artifact(value) -> Path | None:
+    if not isinstance(value, str) or not value:
+        return None
+    path = Path(value)
+    target = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+    return target if target.is_relative_to(ROOT.resolve()) else None
+
+
+def _check_png(path: Path, expected_hash: str, expected_bytes: int, width: int, height: int) -> list[str]:
+    if not path.is_file():
+        return [f"probe PNG missing: {path.name}"]
+    data = path.read_bytes()
+    errors = []
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        errors.append(f"probe is not a PNG: {path.name}")
+    else:
+        actual_size = struct.unpack(">II", data[16:24])
+        if actual_size != (width, height):
+            errors.append(f"probe dimensions {actual_size} != {(width, height)}: {path.name}")
+    if sha256(path) != expected_hash:
+        errors.append(f"probe hash mismatch: {path.name}")
+    if expected_bytes is not None and len(data) != expected_bytes:
+        errors.append(f"probe byte count mismatch: {path.name}")
+    return errors
+
+
+def check_install_probes(run: Path) -> list[str]:
+    """Validate the actual local install evidence, not just a ready label."""
+    path = ROOT / "install_report.json"
+    if not path.is_file():
+        return ["install_report.json missing for probe validation"]
+    try:
+        report = read_json(path)
+    except (OSError, json.JSONDecodeError) as error:
+        return [f"install_report.json invalid: {error}"]
+    errors: list[str] = []
+    required_probes = {"manifest", "hosts", "python", "node", "ffmpeg", "ffprobe",
+                       "chromium", "fonts", "motionsmith_single_frame"}
+    results = report.get("probe_results", {})
+    missing = sorted(required_probes - set(results))
+    if missing or any(results.get(name) is not True for name in required_probes):
+        errors.append("install probe results missing/not true: " + ", ".join(missing or ["one or more false"]))
+    log = ROOT / "bootstrap.log"
+    if not log.is_file() or "BOOTSTRAP_OK" not in log.read_text(encoding="utf-8", errors="replace"):
+        errors.append("bootstrap.log has no BOOTSTRAP_OK receipt")
+    hosts = report.get("hosts", {})
+    expected_hosts = {"github.com", "codeload.github.com", "api.github.com",
+                      "registry.npmjs.org", "pypi.org", "files.pythonhosted.org"}
+    if set(hosts) != expected_hosts or any(not row.get("reachable") for row in hosts.values()):
+        errors.append("host allowlist probe evidence incomplete")
+
+    tools_root = (ROOT / ".tools").resolve()
+    for key in ("ffmpeg", "ffprobe"):
+        target = _installation_artifact(report.get(key))
+        if target is None or not target.is_file() or not target.is_relative_to(tools_root):
+            errors.append(f"{key} is not an executable inside .tools/: {report.get(key)!r}")
+        elif not target.stat().st_mode & 0o111:
+            errors.append(f"{key} is not executable: {target}")
+    node_modules = _installation_artifact(report.get("node_modules"))
+    if node_modules is None or not node_modules.is_dir() or not node_modules.is_relative_to(tools_root):
+        errors.append("node_modules is not a local .tools directory")
+    media = report.get("media", {})
+    buildconf = media.get("ffmpeg", {}).get("buildconf", "")
+    if any(flag not in buildconf for flag in ("--enable-libass", "--enable-libx264")):
+        errors.append("ffmpeg required build flags absent from recorded buildconf")
+
+    chromium = report.get("chromium", {})
+    if not chromium.get("ok") or not chromium.get("gpu", {}).get("webgl"):
+        errors.append("Chromium/WebGL probe not ok")
+    if not chromium.get("arabic_measured_width", 0) > 0:
+        errors.append("Arabic text measurement evidence missing")
+    loaded = chromium.get("loaded_fonts", {})
+    if set(loaded) != {"Archivo", "Fraunces", "JetBrains Mono", "Noto Sans Arabic"} or not all(loaded.values()):
+        errors.append("required font loading evidence incomplete")
+    chrome_png = _installation_artifact(chromium.get("screenshot"))
+    if chrome_png is not None:
+        errors.extend(_check_png(chrome_png, chromium.get("screenshot_sha256", ""),
+                                 chromium.get("screenshot_bytes"), 1080, 1920))
+    else:
+        errors.append("Chromium proof path escapes installation root")
+
+    frame = report.get("motionsmith", {})
+    if not frame.get("ok") or frame.get("video_created") is not False:
+        errors.append("MotionSmith single-frame probe not ok or video_created is not false")
+    if frame.get("requested_samples") != 2 or not frame.get("seconds_per_frame", 0) > 0:
+        errors.append("MotionSmith two-sample frame timing evidence missing")
+    if not frame.get("gpu", {}).get("webgl") or frame.get("page_errors"):
+        errors.append("MotionSmith GPU/page error evidence failed")
+    frame_png = _installation_artifact(frame.get("output"))
+    if frame_png is not None:
+        width = frame.get("width")
+        height = frame.get("height")
+        if (width, height) != (1080, 1920):
+            errors.append("MotionSmith probe is not 1080x1920")
+        errors.extend(_check_png(frame_png, frame.get("screenshot_sha256", ""),
+                                 frame.get("screenshot_bytes"), width, height))
+    else:
+        errors.append("MotionSmith proof path escapes installation root")
+    if frame.get("frame") != int(frame.get("time", -1) * frame.get("fps", 0)):
+        errors.append("MotionSmith frame/time/fps evidence inconsistent")
+
+    fonts = report.get("fonts", [])
+    font_names = {Path(row.get("file", "")).name for row in fonts}
+    if not {"Archivo-VF.ttf", "Fraunces-VF.ttf", "JetBrainsMono-VF.ttf", "NotoSansArabic.ttf"}.issubset(font_names):
+        errors.append("font inventory lacks a required probe font")
+    for row in fonts:
+        target = _installation_artifact(row.get("file"))
+        notice = _installation_artifact(row.get("license_notice"))
+        if target is None or not target.is_file() or sha256(target) != row.get("sha256"):
+            errors.append(f"font hash/missing evidence: {row.get('file')}")
+        if notice is None or not notice.is_file():
+            errors.append(f"font license notice missing: {row.get('license_notice')}")
+
+    # Raw stdout is evidence too: it must parse to the same probe objects.
+    for key, saved in (("chromium", "probes/chromium-probe.stdout.json"),
+                       ("motionsmith", "probes/motionsmith-frame.stdout.json")):
+        raw_path = ROOT / saved
+        if not raw_path.is_file():
+            errors.append(f"raw probe stdout missing: {saved}")
+            continue
+        try:
+            raw = json.loads(raw_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            errors.append(f"raw probe stdout invalid: {saved}: {error}")
+            continue
+        if raw != report.get(key):
+            errors.append(f"raw probe stdout differs from install report: {saved}")
     return errors
 
 
@@ -194,7 +325,11 @@ def check_pacing(run: Path) -> list[str]:
 
 def check_placeholders(run: Path) -> list[str]:
     errors = []
-    pattern = re.compile(r"TBD|Lorem|your text|\{\{[A-Z_]+\}\}|\bTITLE\b|PLACEHOLDER", re.I)
+    pattern = re.compile(
+        r"TBD|Lorem|your text|\{\{[A-Z_]+\}\}|\bTITLE\b|PLACEHOLDER|"
+        r"EXAMPLE_ONLY|replace me|example\.invalid",
+        re.I,
+    )
     for folder in ("02-research", "03-script", "04-design", "06-code", "09-publish"):
         for path in (run / folder).rglob("*"):
             if path.is_file() and path.suffix.lower() in {".md", ".json", ".js", ".mjs", ".html", ".css", ".ass", ".txt"}:
@@ -538,7 +673,7 @@ def check_required_artifacts(run: Path, stage: str) -> list[str]:
 
 
 CHECKS = {
-    "BOOTSTRAP": [check_manifest],
+    "BOOTSTRAP": [check_manifest, check_install_probes],
     "RESEARCH": [check_sources, check_benchmark],
     "CONCEPT": [check_sources, check_placeholders],
     "SCRIPT": [check_shots, check_pacing, check_placeholders],

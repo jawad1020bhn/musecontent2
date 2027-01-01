@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "items": [
+    {
+      "id": "example-source",
+      "claim": "EXAMPLE_ONLY",
+      "value": "replace me",
+      "source_name": "Example source",
+      "source_url": "https://example.invalid/unchanged",
+      "accessed": "2027-01-01",
+      "verified_by": "researcher"
+    }
+  ]
+}

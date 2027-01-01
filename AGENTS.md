@@ -1,4 +1,7 @@
 # AGENTS.md — Arena Shorts Harness v1 (weak operator)
+
+> Current installation scope (2027-01-01): complete Steps 1–6 installation proof only; do not start a creative video before clean-checkout proof passes. The legacy R-02 silent-draft clause below is superseded by the current instruction: never fake assets or ship silent-by-default; stop and ask with evidence instead. The bootstrap failure trigger is `INSTALL_BOOTSTRAP_FAILURE`; do not invent an S-number taxonomy.
+
 ## 0. NON-NEGOTIABLES (repeated verbatim at end)
 R-01 MUST: Exactly one DIRECTOR writes run files. Subagents write only `proposals/<agent>/`.
      Evidence: director lock in `state.json`. Violation => gate FAIL, stop.
@@ -39,3 +42,11 @@ R-04 MUST NOT: Director/builder writes or estimates any critic score/verdict.
      Evidence: `08-qa/critic-raw/` write-once; script parses scores from raw file only.
 R-05 MUST NOT: Pass STYLE or FIRST-FRAME without human approval file whose hashes
      match rendered PNGs on disk. Text description/self-approval = no approval.
+
+## 14. Installation proof commands and local writes
+
+Run from the repository root. Install only the exact files in `locks/` into `.tools/`; never use sudo, global package writes, or PATH edits. `python3 kernel/bootstrap.py --install` must exit 0 and record `install_report.json`, `bootstrap.log`, Chromium/font/WebGL evidence, and one MotionSmith single-frame PNG with timing. A single frame is installation proof, not creative-render authorization.
+
+Run `python3 kernel/verify.py`, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`, and the deliberate failure tests. Preserve raw stdout/stderr under `test-output/`. A failed check stays failed; never waive it or relabel another tool as MotionMaxxing. The independent critic must produce raw MotionMaxxing output, with total >=80 and every dimension >=6, before any creative render.
+
+Seeded audio is limited to the commit-pinned CC0 SFX in `library/ledger.json`; blocked music routes are documented in `library/blocked-routes.json`. No synthesized audio or voice generation. Human approvals bind exact hashes; no self-approval or self-score. If a required input, license, renderer, approval, or gate is missing or ambiguous, write a stop report with a named non-invented trigger, evidence paths, exact question, and options; present it and end the turn.

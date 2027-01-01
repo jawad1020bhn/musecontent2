@@ -1,0 +1,16 @@
+{
+  "hard_gates": [
+    {
+      "id": "example",
+      "pass": false,
+      "evidence": "EXAMPLE_ONLY"
+    }
+  ],
+  "dimensions": {
+    "clarity": 0
+  },
+  "total": 0,
+  "raw_critic_path": "08-qa/critic-raw/EXAMPLE_ONLY.json",
+  "raw_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "loops": 0
+}
