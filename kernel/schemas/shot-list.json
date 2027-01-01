@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene",
+          "shot_code",
+          "composition",
+          "camera",
+          "transition_in",
+          "visual_subject",
+          "motion_verb",
+          "text_words",
+          "duration_s",
+          "real_asset_seconds"
+        ],
+        "properties": {
+          "scene": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shot_code": {
+            "type": "string",
+            "pattern": "^S(0[1-9]|1[0-9]|2[0-4])$"
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "camera": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transition_in": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visual_subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "motion_verb": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text_words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "real_asset_seconds": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

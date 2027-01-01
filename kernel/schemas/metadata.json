@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "topic",
+    "format_id",
+    "duration_s",
+    "width",
+    "height",
+    "caption_language",
+    "audio_sha256"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format_id": {
+      "type": "string",
+      "enum": [
+        "data_map",
+        "ranking"
+      ]
+    },
+    "duration_s": {
+      "type": "number",
+      "minimum": 15,
+      "maximum": 15
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1080,
+      "maximum": 1080
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1920,
+      "maximum": 1920
+    },
+    "caption_language": {
+      "type": "string",
+      "enum": [
+        "ar",
+        "en"
+      ]
+    },
+    "audio_sha256": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "description": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

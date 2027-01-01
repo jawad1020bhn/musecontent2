@@ -1,0 +1,10 @@
+{
+  "name": "motionmaxxing",
+  "repo": "https://github.com/Tejashmakwana/motionmaxxing",
+  "commit_sha": "8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c",
+  "sha256": "942a1a49c9521d218b54faf02d0b8aca1f17d131a6568710ea83521423fa2130",
+  "licence": "Apache-2.0",
+  "source_archive": "codeload zipball",
+  "retrieved_at": "2027-01-01",
+  "vendored_scope": "LICENSE, NOTICE, README.md, SKILL.md, docs/{KNOWN-LIMITS,HOW-IT-WAS-BUILT}.md, references/ (excludes runtime/, examples/, docs/media/)"
+}

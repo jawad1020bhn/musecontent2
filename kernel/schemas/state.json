@@ -1,0 +1,388 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "schema_version",
+    "stage",
+    "stage_status",
+    "director_id",
+    "brief",
+    "locks",
+    "assets",
+    "budgets",
+    "attempts",
+    "gate_results",
+    "approvals",
+    "lineage",
+    "last_error",
+    "git_head",
+    "kernel_manifest_sha256",
+    "director_lock",
+    "brief_approval_sha256"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage_status": {
+      "type": "string",
+      "enum": [
+        "inbox",
+        "active",
+        "review",
+        "approved",
+        "published",
+        "archived",
+        "blocked",
+        "awaiting_human"
+      ]
+    },
+    "director_id": {
+      "type": "string",
+      "enum": [
+        "motionsmith"
+      ]
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "format_id",
+        "duration_s",
+        "platform",
+        "caption_language",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format_id": {
+          "type": "string",
+          "enum": [
+            "data_map",
+            "ranking"
+          ]
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 15,
+          "maximum": 15
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "shorts",
+            "reels",
+            "tiktok"
+          ]
+        },
+        "caption_language": {
+          "type": "string",
+          "enum": [
+            "ar",
+            "en"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1080,
+          "maximum": 1080
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1920,
+          "maximum": 1920
+        }
+      }
+    },
+    "locks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audio_sha256",
+        "styleframe_sha256",
+        "tokens_sha256"
+      ],
+      "properties": {
+        "audio_sha256": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "styleframe_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tokens_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sha256",
+          "source_url",
+          "licence",
+          "rights_basis",
+          "retrieved_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "source_url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rights_basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retrieved_at": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_deadline",
+        "render_attempts_used",
+        "fix_loops_used",
+        "subagents_used",
+        "download_bytes_used"
+      ],
+      "properties": {
+        "wall_deadline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "render_attempts_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "fix_loops_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "subagents_used": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "download_bytes_used": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "attempts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "gate_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "check",
+          "pass",
+          "evidence_receipt"
+        ],
+        "properties": {
+          "stage": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "evidence_receipt": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate",
+          "artifact_sha256",
+          "approver",
+          "decision",
+          "at"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string",
+            "enum": [
+              "style",
+              "first_frame",
+              "publish"
+            ]
+          },
+          "artifact_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "approver": {
+            "type": "string",
+            "enum": [
+              "human"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "final_mp4_sha256",
+        "input_hashes"
+      ],
+      "properties": {
+        "final_mp4_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "last_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "trigger_id": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "evidence_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "git_head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "kernel_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "brief_approval_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "director_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "director_id",
+        "run_dir",
+        "locked_at"
+      ],
+      "properties": {
+        "director_id": {
+          "type": "string",
+          "enum": [
+            "motionsmith"
+          ]
+        },
+        "run_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locked_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

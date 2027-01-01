@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "stages": [
+    {"id":"BOOTSTRAP","name":"BOOTSTRAP","owner":"director","next":"RESEARCH","human_gate":null,"required":["AGENTS.md","harness-manifest.yaml","MANIFEST.sha256","install_report.json","bootstrap.log"]},
+    {"id":"RESEARCH","name":"RESEARCH/TEARDOWN","owner":"director","next":"CONCEPT","human_gate":null,"required":["02-research/teardown.md","02-research/benchmark.json","02-research/contact-sheets/"]},
+    {"id":"CONCEPT","name":"CONCEPT/HOOKS","owner":"director","next":"SCRIPT","human_gate":null,"required":["03-script/hooks.json","03-script/script.md"]},
+    {"id":"SCRIPT","name":"SCRIPT/PACING/SHOTLIST","owner":"director","next":"DESIGN","human_gate":null,"required":["03-script/pacing-map.json","03-script/shot-list.json"]},
+    {"id":"DESIGN","name":"DESIGN/STYLE-FRAMES","owner":"director","next":"ASSETS","human_gate":"style","required":["04-design/design-tokens.json","04-design/style-approval.json"]},
+    {"id":"ASSETS","name":"ASSETS LOCK","owner":"director","next":"BUILD","human_gate":null,"required":["05-assets/used/","05-assets/licences/"]},
+    {"id":"BUILD","name":"BUILD","owner":"director","next":"FIRST_FRAME","human_gate":null,"required":["06-code/motionsmith/","06-code/render-manifest.json"]},
+    {"id":"FIRST_FRAME","name":"FIRST-FRAME","owner":"director","next":"PROXY","human_gate":"first_frame","required":["04-design/first-frame.png","04-design/first-frame-approval.json"]},
+    {"id":"PROXY","name":"PROXY","owner":"director","next":"CRITIC","human_gate":null,"required":["07-renders/proxy/"]},
+    {"id":"CRITIC","name":"CRITIC","owner":"critic","next":"RENDER","human_gate":null,"required":["08-qa/critic-raw/","08-qa/qa-report.json"]},
+    {"id":"RENDER","name":"FINAL RENDER","owner":"director","next":"ASSEMBLY","human_gate":null,"required":["07-renders/chunks/","07-renders/final/"]},
+    {"id":"ASSEMBLY","name":"SOUND/CAPTIONS/ASSEMBLY","owner":"director","next":"QA","human_gate":null,"required":["09-publish/captions.ass","08-qa/loudnorm.json"]},
+    {"id":"QA","name":"QA","owner":"director","next":"PACKAGE","human_gate":null,"required":["08-qa/qa-report.json","08-qa/contact-sheet.png"]},
+    {"id":"PACKAGE","name":"PUBLISH PACKAGE","owner":"director","next":"PUBLISHED","human_gate":"publish","required":["09-publish/final.mp4","09-publish/cover.png","09-publish/captions.ass","09-publish/metadata.json","09-publish/checklist.md","09-publish/publish-approval.json"]},
+    {"id":"PUBLISHED","name":"PUBLISHED","owner":"director","next":null,"human_gate":null,"required":[]}
+  ]
+}

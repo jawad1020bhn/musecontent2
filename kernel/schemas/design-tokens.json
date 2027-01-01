@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "world",
+    "palette",
+    "type_scale_px",
+    "spacing",
+    "safe_zones",
+    "motion"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1.0"
+      ]
+    },
+    "world": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "type_scale_px": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "spacing": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "safe_zones": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
