@@ -1,0 +1,29 @@
+{
+  "ok": false,
+  "stage": "CRITIC",
+  "results": [
+    {
+      "check": "required_artifacts",
+      "pass": false,
+      "errors": [
+        "required artifact missing/empty: 08-qa/critic-raw/",
+        "required artifact missing/empty: 08-qa/qa-report.json"
+      ]
+    },
+    {
+      "check": "check_critic",
+      "pass": false,
+      "errors": [
+        "exactly one raw critic output required"
+      ]
+    },
+    {
+      "check": "check_qa",
+      "pass": false,
+      "errors": [
+        "exactly one raw critic output required",
+        "qa-report.json missing"
+      ]
+    }
+  ]
+}

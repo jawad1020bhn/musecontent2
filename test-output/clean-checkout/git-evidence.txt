@@ -1,0 +1,9 @@
+--- HEAD
+0b9d89ade71ec59b11faef62f0707d8bf457e6ab
+--- tracked status
+?? bootstrap.log
+?? install_report.json
+?? probes/
+--- runtime paths in source commit
+--- critic executable
+ABSENT skills/motionmaxxing/scripts/lint.mjs

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Deliberate fail-closed installation evidence; no creative video rendered.",
+  "cases": [
+    {
+      "id": "bootstrap-missing-inputs",
+      "command": "python3 kernel/bootstrap.py --install (temporary checkout missing AGENTS.md and manifests)",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "raw_output": "test-output/deliberate/bootstrap-missing-inputs.raw.log",
+      "report": "test-output/deliberate/bootstrap-install_report.json",
+      "stop": "test-output/deliberate/bootstrap-stop.json"
+    },
+    {
+      "id": "placeholder-gate",
+      "command": "python3 scripts/check_gates.py --stage CONCEPT --run-dir <isolated-test-run>",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "raw_output": "test-output/deliberate/placeholder-gate.raw.json",
+      "stderr": "test-output/deliberate/placeholder-gate.stderr.log"
+    },
+    {
+      "id": "missing-probe-gate",
+      "command": "python3 scripts/check_gates.py --stage BOOTSTRAP --run-dir <isolated-test-run>",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "raw_output": "test-output/deliberate/missing-probe-gate.raw.json",
+      "stderr": "test-output/deliberate/missing-probe-gate.stderr.log"
+    },
+    {
+      "id": "motionmaxxing-missing-raw-gate",
+      "command": "python3 scripts/check_gates.py --stage CRITIC --run-dir <isolated-test-run>",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "raw_output": "test-output/deliberate/motionmaxxing-missing-raw-gate.raw.json",
+      "stderr": "test-output/deliberate/motionmaxxing-missing-raw-gate.stderr.log"
+    }
+  ]
+}

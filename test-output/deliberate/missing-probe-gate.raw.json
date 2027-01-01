@@ -1,0 +1,23 @@
+{
+  "ok": false,
+  "stage": "BOOTSTRAP",
+  "results": [
+    {
+      "check": "required_artifacts",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "check": "check_manifest",
+      "pass": true,
+      "errors": []
+    },
+    {
+      "check": "check_install_probes",
+      "pass": false,
+      "errors": [
+        "probe PNG missing: chromium-proof.png"
+      ]
+    }
+  ]
+}

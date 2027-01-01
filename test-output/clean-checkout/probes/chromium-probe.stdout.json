@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "gpu": {
+    "webgl": true,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "arabic_measured_width": 309.52813720703125,
+  "loaded_fonts": {
+    "Archivo": true,
+    "Fraunces": true,
+    "JetBrains Mono": true,
+    "Noto Sans Arabic": true
+  },
+  "chrome": "/tmp/arena-clean-checkout/.tools/tmp/chromium",
+  "screenshot": "/tmp/arena-clean-checkout/probes/chromium-proof.png",
+  "screenshot_sha256": "d227ac0bb351c1831b56c8e73e0b5f39515237f06b42964a8edabaafff9f42f0",
+  "screenshot_bytes": 27764,
+  "page_errors": [],
+  "requested_fonts": [
+    {
+      "family": "Archivo",
+      "file": "/tmp/arena-clean-checkout/skills/motionsmith/templates/fonts/Archivo-VF.ttf"
+    },
+    {
+      "family": "Fraunces",
+      "file": "/tmp/arena-clean-checkout/skills/motionsmith/templates/fonts/Fraunces-VF.ttf"
+    },
+    {
+      "family": "JetBrains Mono",
+      "file": "/tmp/arena-clean-checkout/skills/motionsmith/templates/fonts/JetBrainsMono-VF.ttf"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "/tmp/arena-clean-checkout/library/assets/NotoSansArabic.ttf"
+    }
+  ]
+}

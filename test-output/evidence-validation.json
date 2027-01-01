@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "ok": true,
+  "checks": [
+    {
+      "check": "clean report hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "proxy hash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "proxy PNG dimensions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "proxy is not video",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "bootstrap-install raw_log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "unit-tests raw_log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "manifest-verify raw_output",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "bootstrap-gate raw_output",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "motionsmith-proxy raw_log",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "motionmaxxing-gate raw_output",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "critic gate failed closed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no creative video",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ok": false,
+  "stage": "CONCEPT",
+  "results": [
+    {
+      "check": "required_artifacts",
+      "pass": false,
+      "errors": [
+        "required artifact missing/empty: 03-script/hooks.json"
+      ]
+    },
+    {
+      "check": "check_sources",
+      "pass": false,
+      "errors": [
+        "sources.json missing"
+      ]
+    },
+    {
+      "check": "check_placeholders",
+      "pass": false,
+      "errors": [
+        "placeholder text in 03-script/script.md"
+      ]
+    }
+  ]
+}
