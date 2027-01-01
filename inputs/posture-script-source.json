@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "source": "Human owner supplied exact script in the conversation on 2027-01-01",
+  "topic": "12-week dumbbell posture plan",
+  "summary_not_full_tables": true,
+  "duration_seconds": 45,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": {
+    "music": false,
+    "voice": false,
+    "synthesis": false,
+    "allowed_ledger_ids": ["sfx-whoosh", "sfx-impact", "sfx-riser", "sfx-tick", "sfx-crowd-swell", "sfx-whistle"],
+    "placement": "SFX on cuts, impacts and reveals; designed silence between hits"
+  },
+  "reference": {
+    "url": "https://www.instagram.com/reel/DePX9XMgDXx/",
+    "access": "not fetched; host is outside the sandbox allowlist",
+    "basis": "Human-provided level description only; do not copy content"
+  },
+  "scenes": [
+    {"id": 1, "name": "HOOK", "text": ["ظهرك منحني؟", "12 أسبوعاً بالدمبل"], "visual": "Full-bleed moving side-profile silhouette; rounded shoulders, forward head and thoracic curve with glowing spine line", "sfx": "sfx-impact on reveal"},
+    {"id": 2, "name": "THE 4 PROBLEMS", "text": ["أكتاف مستديرة", "رأس متقدم", "تحدّب صدري", "ميل حوض أمامي"], "visual": "Spine diagram with four hotspots igniting in sequence", "sfx": "sfx-tick per hotspot"},
+    {"id": 3, "name": "MYTH KILL", "text": ["لا حزام. لا تمديد وحده."], "visual": "Posture belt and stretching icons crossed out", "sfx": "sfx-whoosh"},
+    {"id": 4, "name": "TRUTH", "text": ["العلاج الحقيقي: تقوية تدريجية"], "visual": "Dumbbell rises; spine line straightens degree by degree", "sfx": "sfx-riser"},
+    {"id": 5, "name": "HONEST EXPECTATION", "text": ["درجات قليلة… لكن حقيقية", "8–12 أسبوعاً"], "visual": "Angle gauge animates only a few degrees; no fake before/after photos", "sfx": "designed silence or ledgered SFX"},
+    {"id": 6, "name": "THE SYSTEM", "text": ["قوة 4 أيام", "جرعة يومية 5–8 دقائق", "كسر الجلوس كل 30–45 دقيقة"], "visual": "Three physical blocks", "sfx": "sfx-impact per block"},
+    {"id": 7, "name": "PULL:PUSH 2:1", "text": ["سحب : دفع = 2 : 1"], "visual": "Balance scale with pull side at double weight", "sfx": "cut on motion"},
+    {"id": 8, "name": "EXERCISES MONTAGE", "text": ["Chest-Supported Row", "Romanian Deadlift", "Prone Y Raise", "Hip Thrust", "Dead Bug"], "visual": "Pictogram figure and dumbbell performing each exercise; English names exact; approximately 1.2 seconds each", "sfx": "sfx-whoosh cuts; sfx-tick on name land"},
+    {"id": 9, "name": "DAILY DOSE", "text": ["كل يوم. حتى أيام الراحة."], "visual": "Clock ring fills 5–8 minutes; Chin Tuck, Thoracic Extension and Hip Flexor Stretch icons", "sfx": "designed silence between hits"},
+    {"id": 10, "name": "PHASES", "text": ["تعلّم 1–3", "بناء 4–8", "تكثيف 9–11", "إعادة اختبار 12"], "visual": "Twelve-week calendar strip ignites in four blocks", "sfx": "sfx-tick per block"},
+    {"id": 11, "name": "SAFETY", "text": ["ألم حاد أو تنميل؟ تقييم طبي أولاً."], "visual": "Calm, smaller safety message; no scare design", "sfx": "designed silence"},
+    {"id": 12, "name": "END / CTA", "text": ["ابدأ اليوم: صور + اختبارات", "احفظ الخطة"], "visual": "Tall silhouette, straight spine line and dumbbell at side; hard CTA; end hold no more than 1.4 seconds", "sfx": "sfx-crowd-swell or sfx-impact resolve"}
+  ],
+  "design_law": {
+    "world": "Dark clinical-lab ground with light and texture; one correction accent for spine/hotspots",
+    "safe_margin_px": 72,
+    "arabic": "Noto Sans Arabic; whole words and lines; RTL; never per-letter",
+    "english_exercises": "Archivo; exact names",
+    "assets": "Vector-drawn in MotionSmith; source drawn-in-code; no stock photos, emoji or icon-font clip art",
+    "prohibited": ["page chrome", "corner labels", "counters", "progress bars", "kickers", "deck layouts", "title-card hook", "dead frames over 3", "medical promises"]
+  }
+}

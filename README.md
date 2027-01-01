@@ -1,6 +1,6 @@
 # Arena Shorts Harness
 
-A single-director installation and creative harness. MotionSmith renders picture, independent MotionMaxxing judges from preserved raw output, and ffmpeg only plumbs approved picture/audio/captions. The current task is **installation proof only**: this checkout does not authorize a creative video render.
+A single-director installation and creative harness. MotionSmith renders picture, independent MotionMaxxing judges from preserved raw output, and ffmpeg only plumbs approved picture/audio/captions. Installation evidence is committed; creative rendering is authorized only for `videos/2027/2027-01-01_posture-12-week_001/` under the human authorization recorded in that run's `00-admin/` files. Style and first-frame approvals are still required.
 
 ## Quick start
 
@@ -36,8 +36,8 @@ For an already installed checkout, `python3 kernel/bootstrap.py` repeats verific
 | Chromium | npm `@sparticuz/chromium==158.0.1` |
 | Browser driver | npm `puppeteer-core==26.3.0`; no downloaded Google Chrome required |
 | Renderer reference | MotionSmith commit `831b461b2cd0c083a0c421d4a2b98f713857114d`, MIT; vendored under `skills/motionsmith/` |
-| Independent judge reference | MotionMaxxing commit `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`, Apache-2.0; upstream reference only, not vendored in this checkout |
-| GSAP reference | commit `aed9cfd3277740755f6bfc1155c7aa645403b760`; upstream reference only |
+| Independent judge skill | MotionMaxxing commit `8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c`, Apache-2.0; skill documentation/references vendored under `skills/motionmaxxing/` (the independent raw-critic executable remains a required gate) |
+| GSAP skill guides | commit `aed9cfd3277740755f6bfc1155c7aa645403b760`; vendored under `skills/gsap-core/` and `skills/gsap-timeline/` |
 
 The installer uses npm and PyPI only for these locked dependencies. It has no apt/global-install fallback. `harness-manifest.yaml` is JSON-compatible YAML so the verification/bootstrap path remains stdlib-only. `scripts/generate_manifest.py` regenerates `MANIFEST.sha256` for covered source, skill, lock, library, template, prompt, and input files. Runtime evidence is intentionally not self-covered.
 

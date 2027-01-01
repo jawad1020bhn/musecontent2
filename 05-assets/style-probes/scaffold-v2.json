@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2027-01-01T15:13:57Z",
+  "template_sha256": "09080691f24243202025c0a288f580a74b6a12506febac3375796b6ed858dc73",
+  "renderer": "MotionSmith Stage.run; pinned single-frame probe only",
+  "video_created": false,
+  "audio_created": false,
+  "pieces": [
+    {
+      "id": "hook-a-v2",
+      "kind": "hook",
+      "variant": "A",
+      "exercise": "none",
+      "piece_dir": "05-assets/style-probes/pieces-v2/hook-a-v2",
+      "piece_js_sha256": "1d88413b717f1f41dd012fdf3e8a50ac822aa20d135415a0e5867d22cb1c0695",
+      "plan_sha256": "f0175f0a8ffaa5874239798e5ae031e868360719a9c0644c7d372fd2160e69c6",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "hook-b-v2",
+      "kind": "hook",
+      "variant": "B",
+      "exercise": "none",
+      "piece_dir": "05-assets/style-probes/pieces-v2/hook-b-v2",
+      "piece_js_sha256": "ea83d6343eaad63795f8f37413464b5bf52e45b1ab3db2684069d59995165131",
+      "plan_sha256": "5f24cfb5de7080c60a98478cc537447f35c5e2d9750dd7879cc9d0ef12520bac",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "hook-c-v2",
+      "kind": "hook",
+      "variant": "C",
+      "exercise": "none",
+      "piece_dir": "05-assets/style-probes/pieces-v2/hook-c-v2",
+      "piece_js_sha256": "9f5ded50932be29d09d9008b69f94e8b76f69ac13d1bb0541a52ca73596762ea",
+      "plan_sha256": "86812539a838844786e9d03e09fb8495f5d7dab96fe92a4fd65d1601dec7f4ee",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "montage-a-v2",
+      "kind": "montage",
+      "variant": "A",
+      "exercise": "row",
+      "piece_dir": "05-assets/style-probes/pieces-v2/montage-a-v2",
+      "piece_js_sha256": "b94d9b5eb424f0b7358100c587d126ca96ab851b0a958047d36003ffb2b2433b",
+      "plan_sha256": "72e6555586be00dfda7959a8136cfbbbdb7eb2ede0e91cd9c2b5e0b9e2bc9b88",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "montage-b-v2",
+      "kind": "montage",
+      "variant": "B",
+      "exercise": "rdl",
+      "piece_dir": "05-assets/style-probes/pieces-v2/montage-b-v2",
+      "piece_js_sha256": "b0072a3503aa201883a9f9018eb1082c57c0a4b7ad7f98905de854586ed3e4b8",
+      "plan_sha256": "08e6fdf2cbc5efdf4747f46f27250a466dca632b591e212f03063afc276f40bd",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "montage-c-v2",
+      "kind": "montage",
+      "variant": "C",
+      "exercise": "y",
+      "piece_dir": "05-assets/style-probes/pieces-v2/montage-c-v2",
+      "piece_js_sha256": "8edef67f347baf630fc911fe9506fa9cf593dc3101e0a71809e2ba51ede6b814",
+      "plan_sha256": "07be27eaf59f240f3b2dc18781067ccde3d8ee0550da216e0b4f0ecdd87f87b4",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    }
+  ]
+}

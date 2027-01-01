@@ -33,6 +33,13 @@
     "node_lock": "locks/node/package-lock.json"
   },
   "stage_graph": "kernel/stages.json",
-  "creative_render_authorized": false,
-  "notes": "JSON-compatible YAML keeps the manifest parseable by the stdlib-only kernel. Installation probes are not creative-render authorization."
+  "creative_render_authorized": true,
+  "creative_render_authorization": {
+    "run_dir": "videos/2027/2027-01-01_posture-12-week_001/",
+    "approver": "human owner",
+    "authorized_at": "2027-01-01",
+    "scope": "this run only",
+    "audio_decision": "SFX only from library/ledger.json; no music; no voice; no synthesis"
+  },
+  "notes": "JSON-compatible YAML keeps the manifest parseable by the stdlib-only kernel. This run's human authorization is also recorded in its 00-admin files; installation probes alone are not creative-render authorization."
 }

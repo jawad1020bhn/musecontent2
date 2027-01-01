@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "locks": {
+    "audio_sha256": null,
+    "styleframe_sha256": null,
+    "tokens_sha256": "edd60437b8b6a30b9a7dca77afb48b678b28a6e4e96efa92bdf213c12d43f50b"
+  }
+}

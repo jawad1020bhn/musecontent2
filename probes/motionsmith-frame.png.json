@@ -10,7 +10,7 @@
   "height": 1920,
   "requested_samples": 2,
   "motion_samples": "≥ px/3 per frame, 1–2",
-  "seconds_per_frame": 3.168,
+  "seconds_per_frame": 2.466,
   "screenshot_bytes": 1908065,
   "screenshot_sha256": "ece62e4e7863f18165c2173e8c244bf884a231dc3c2ccb69910a165accbfbba6",
   "chrome": "/home/user/musecontent2/.tools/tmp/chromium",

@@ -1,0 +1,225 @@
+{
+  "version": "1.0",
+  "shots": [
+    {
+      "shot_code": "S01",
+      "shot_type": "full_bleed_hook",
+      "description": "Full-bleed moving silhouette and spine hook with an impact reveal."
+    },
+    {
+      "shot_code": "S02",
+      "shot_type": "kinetic_hook",
+      "description": "Kinetic whole-line hook typography over a performed hero object."
+    },
+    {
+      "shot_code": "S03",
+      "shot_type": "hero_object_hook",
+      "description": "Hero-object hook with a full-frame performed demonstration."
+    },
+    {
+      "shot_code": "S04",
+      "shot_type": "title_card",
+      "description": "Title-card composition retained for legacy plans; not a title-card hook."
+    },
+    {
+      "shot_code": "S05",
+      "shot_type": "performed_diagram_hook",
+      "description": "Performed anatomical diagram hook with a correction accent."
+    },
+    {
+      "shot_code": "S06",
+      "shot_type": "problem_hotspots",
+      "description": "Sequential anatomical spine hotspots with individual tick landings."
+    },
+    {
+      "shot_code": "S07",
+      "shot_type": "myth_crossout",
+      "description": "Posture myth objects crossed out in one performed beat."
+    },
+    {
+      "shot_code": "S08",
+      "shot_type": "transformation_riser",
+      "description": "Dumbbell rise and degree-by-degree spine transformation."
+    },
+    {
+      "shot_code": "S09",
+      "shot_type": "expectation_gauge",
+      "description": "Honest angle gauge showing only a small real correction."
+    },
+    {
+      "shot_code": "S10",
+      "shot_type": "physical_blocks",
+      "description": "Three physical system blocks with impact landings."
+    },
+    {
+      "shot_code": "S11",
+      "shot_type": "balance_scale",
+      "description": "Balance-scale comparison of pull and push loading."
+    },
+    {
+      "shot_code": "S12",
+      "shot_type": "montage_chest_supported_row",
+      "description": "Performed Chest-Supported Row montage sub-beat."
+    },
+    {
+      "shot_code": "S13",
+      "shot_type": "montage_romanian_deadlift",
+      "description": "Performed Romanian Deadlift montage sub-beat."
+    },
+    {
+      "shot_code": "S14",
+      "shot_type": "montage_prone_y_raise",
+      "description": "Performed Prone Y Raise montage sub-beat."
+    },
+    {
+      "shot_code": "S15",
+      "shot_type": "montage_hip_thrust",
+      "description": "Performed Hip Thrust montage sub-beat."
+    },
+    {
+      "shot_code": "S16",
+      "shot_type": "montage_dead_bug",
+      "description": "Performed Dead Bug montage sub-beat."
+    },
+    {
+      "shot_code": "S17",
+      "shot_type": "daily_clock_ring",
+      "description": "Clock-ring daily-dose beat with performed mobility icons."
+    },
+    {
+      "shot_code": "S18",
+      "shot_type": "phase_calendar",
+      "description": "Twelve-week calendar strip with sequential phase ignition."
+    },
+    {
+      "shot_code": "S19",
+      "shot_type": "safety_calm",
+      "description": "Calm, smaller safety message without scare design."
+    },
+    {
+      "shot_code": "S20",
+      "shot_type": "cta_silhouette",
+      "description": "Tall straight-spine silhouette, side dumbbell, and hard CTA."
+    },
+    {
+      "shot_code": "S21",
+      "shot_type": "spine_degree_closeup",
+      "description": "Close-up performed spine line changing correction angle."
+    },
+    {
+      "shot_code": "S22",
+      "shot_type": "dumbbell_performance",
+      "description": "Performed dumbbell motion with an exact exercise name."
+    },
+    {
+      "shot_code": "S23",
+      "shot_type": "calendar_number_hero",
+      "description": "Calendar and number hero composition."
+    },
+    {
+      "shot_code": "S24",
+      "shot_type": "pull_push_balance",
+      "description": "Explicit 2:1 pull-to-push balance-scale composition."
+    },
+    {
+      "shot_code": "S25",
+      "shot_type": "rounded_shoulders_hotspot",
+      "description": "Rounded-shoulders hotspot with a sequential tick."
+    },
+    {
+      "shot_code": "S26",
+      "shot_type": "forward_head_hotspot",
+      "description": "Forward-head hotspot with a sequential tick."
+    },
+    {
+      "shot_code": "S27",
+      "shot_type": "thoracic_curve_hotspot",
+      "description": "Thoracic-curve hotspot with a sequential tick."
+    },
+    {
+      "shot_code": "S28",
+      "shot_type": "pelvic_tilt_hotspot",
+      "description": "Anterior pelvic-tilt hotspot with a sequential tick."
+    },
+    {
+      "shot_code": "S29",
+      "shot_type": "posture_belt_crossout",
+      "description": "Posture-belt myth object crossed out."
+    },
+    {
+      "shot_code": "S30",
+      "shot_type": "stretching_myth_crossout",
+      "description": "Stretching-only myth object crossed out."
+    },
+    {
+      "shot_code": "S31",
+      "shot_type": "strength_system_block",
+      "description": "Physical strength-system block for four training days."
+    },
+    {
+      "shot_code": "S32",
+      "shot_type": "daily_dose_system_block",
+      "description": "Physical daily-dose block for five to eight minutes."
+    },
+    {
+      "shot_code": "S33",
+      "shot_type": "sitting_break_system_block",
+      "description": "Physical sitting-break block for thirty to forty-five minutes."
+    },
+    {
+      "shot_code": "S34",
+      "shot_type": "pull_double_weight",
+      "description": "Pull side of the balance scale carrying double weight."
+    },
+    {
+      "shot_code": "S35",
+      "shot_type": "push_single_weight",
+      "description": "Push side of the balance scale carrying single weight."
+    },
+    {
+      "shot_code": "S36",
+      "shot_type": "chin_tuck_icon",
+      "description": "Performed Chin Tuck pictogram for the daily dose."
+    },
+    {
+      "shot_code": "S37",
+      "shot_type": "thoracic_extension_icon",
+      "description": "Performed Thoracic Extension pictogram for the daily dose."
+    },
+    {
+      "shot_code": "S38",
+      "shot_type": "hip_flexor_stretch_icon",
+      "description": "Performed Hip Flexor Stretch pictogram for the daily dose."
+    },
+    {
+      "shot_code": "S39",
+      "shot_type": "learn_phase_block",
+      "description": "Calendar block for learning during weeks one through three."
+    },
+    {
+      "shot_code": "S40",
+      "shot_type": "build_phase_block",
+      "description": "Calendar block for building during weeks four through eight."
+    },
+    {
+      "shot_code": "S41",
+      "shot_type": "intensify_phase_block",
+      "description": "Calendar block for intensification during weeks nine through eleven."
+    },
+    {
+      "shot_code": "S42",
+      "shot_type": "retest_phase_block",
+      "description": "Calendar block for re-testing in week twelve."
+    },
+    {
+      "shot_code": "S43",
+      "shot_type": "brand_style_reveal",
+      "description": "Brand-style reveal with the correction accent and hero object."
+    },
+    {
+      "shot_code": "S44",
+      "shot_type": "end_hold_cta",
+      "description": "Short end hold with the saved-plan CTA and resolved silhouette."
+    }
+  ]
+}

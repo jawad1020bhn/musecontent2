@@ -175,10 +175,45 @@ class KernelIntegrationTest(unittest.TestCase):
         return self.cli(str(self.root / "scripts" / "check_gates.py"),
                         "--stage", stage, "--run-dir", str(self.run_dir), expected=expected)
 
-    def init_run(self) -> None:
+    def init_run(self, duration: int | float = 15) -> None:
+        if duration != 15:
+            self.brief.write_text(json.dumps({
+                "topic": "test topic", "format_id": "ranking", "duration_s": duration,
+                "platform": "reels", "caption_language": "en", "width": 1080, "height": 1920,
+            }, ensure_ascii=False), encoding="utf-8")
+            self.brief_approval.write_text(json.dumps({
+                "approver": "human", "decision": "approve", "brief_sha256": digest(self.brief),
+                "notes": "test approval", "approved_at": "2027-01-01T00:00:00Z",
+            }), encoding="utf-8")
         self.kernel("init", "--run-dir", str(self.run_dir), "--run-id", "test",
                     "--brief", str(self.brief), "--brief-approval", str(self.brief_approval),
                     expected=0)
+
+    def _write_script_fixtures(self, durations: list[float], codes: list[str] | None = None) -> None:
+        """Write a contiguous script plan with unique, registered composition signatures."""
+        if codes is None:
+            codes = [f"S{index:02d}" for index in range(1, len(durations) + 1)]
+        self.assertEqual(len(codes), len(durations))
+        folder = self.run_dir / "03-script"
+        folder.mkdir(parents=True, exist_ok=True)
+        shots = []
+        scenes = []
+        cursor = 0.0
+        for index, (duration, code) in enumerate(zip(durations, codes), 1):
+            start = round(cursor, 3)
+            end = round(cursor + duration, 3)
+            cursor = end
+            shots.append({
+                "scene": f"test-scene-{index:02d}", "shot_code": code,
+                "composition": f"test-composition-{index:02d}", "camera": "static",
+                "transition_in": "cut", "visual_subject": "drawn test subject",
+                "motion_verb": "move", "text_words": ["test text"],
+                "duration_s": duration, "real_asset_seconds": 0,
+            })
+            scenes.append({"scene": f"test-scene-{index:02d}", "t_start": start,
+                           "t_end": end, "beat": f"test beat {index}"})
+        (folder / "shot-list.json").write_text(json.dumps({"version": "1.0", "shots": shots}, ensure_ascii=False), encoding="utf-8")
+        (folder / "pacing-map.json").write_text(json.dumps({"version": "1.0", "scenes": scenes}, ensure_ascii=False), encoding="utf-8")
 
     def state(self) -> dict:
         return json.loads((self.run_dir / "00-admin" / "state.json").read_text())
@@ -303,6 +338,32 @@ class KernelIntegrationTest(unittest.TestCase):
         result = self.gate("CRITIC", expected=1)
         self.assertIn("independent MotionMaxxing", result.stdout)
         self.assertIn("QA report has no receipt", result.stdout)
+
+    def test_45_second_brief_and_registered_shots_pass_script_gate(self) -> None:
+        self.init_run(duration=45)
+        # Alternating short/long beats total 45s and retain the original CV rule.
+        self._write_script_fixtures([1.5, 3.5] * 9)
+        result = self.gate("SCRIPT", expected=0)
+        self.assertTrue(json.loads(result.stdout)["ok"])
+
+    def test_uniform_pacing_still_fails_for_45_seconds(self) -> None:
+        self.init_run(duration=45)
+        self._write_script_fixtures([3.0] * 15)
+        result = self.gate("SCRIPT", expected=1)
+        self.assertIn("pacing CV below 0.35", result.stdout)
+
+    def test_duplicate_shot_code_still_fails(self) -> None:
+        self.init_run(duration=45)
+        self._write_script_fixtures([1.5, 3.5] * 9, ["S01"] + ["S02"] * 17)
+        result = self.gate("SCRIPT", expected=1)
+        self.assertIn("shot codes are not unique", result.stdout)
+
+    def test_unregistered_shot_code_fails_even_with_valid_syntax(self) -> None:
+        self.init_run(duration=45)
+        codes = ["S01", "S99"] + [f"S{index:02d}" for index in range(2, 18)]
+        self._write_script_fixtures([1.5, 3.5] * 9, codes)
+        result = self.gate("SCRIPT", expected=1)
+        self.assertIn("unregistered shot code: S99", result.stdout)
 
 
 if __name__ == "__main__":

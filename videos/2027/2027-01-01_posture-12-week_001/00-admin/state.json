@@ -1,0 +1,45 @@
+{
+  "run_id": "posture-12-week-001",
+  "schema_version": "1.0",
+  "stage": "BOOTSTRAP",
+  "stage_status": "active",
+  "director_id": "motionsmith",
+  "brief": {
+    "topic": "12-week dumbbell posture plan",
+    "format_id": "data_map",
+    "duration_s": 45,
+    "platform": "reels",
+    "caption_language": "ar",
+    "width": 1080,
+    "height": 1920
+  },
+  "locks": {
+    "audio_sha256": null,
+    "styleframe_sha256": null,
+    "tokens_sha256": "edd60437b8b6a30b9a7dca77afb48b678b28a6e4e96efa92bdf213c12d43f50b"
+  },
+  "assets": [],
+  "budgets": {
+    "wall_deadline": "2027-01-01T23:59:59Z",
+    "render_attempts_used": 0,
+    "fix_loops_used": 0,
+    "subagents_used": 0,
+    "download_bytes_used": 0
+  },
+  "attempts": {},
+  "gate_results": [],
+  "approvals": [],
+  "lineage": {
+    "final_mp4_sha256": null,
+    "input_hashes": []
+  },
+  "last_error": {},
+  "git_head": "b72b03bac3944684ebc82144497030c5f9630064",
+  "kernel_manifest_sha256": "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7",
+  "brief_approval_sha256": "7460cc147a3d6d5f45f32de96af8cb6aaf13e39cb928c8456df7a1d5a4496186",
+  "director_lock": {
+    "director_id": "motionsmith",
+    "run_dir": "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001",
+    "locked_at": "2027-01-01T15:11:28Z"
+  }
+}

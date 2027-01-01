@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "receipts": 38,
+  "errors": [
+    "receipt 14 output path/hash are not both present or both null",
+    "receipt 14 output missing/unsafe/hash mismatch",
+    "receipt 20 input hash mismatch: /home/user/musecontent2/install_report.json",
+    "receipt 20 input hash mismatch: /home/user/musecontent2/bootstrap.log",
+    "receipt 23 output path/hash are not both present or both null",
+    "receipt 23 output missing/unsafe/hash mismatch",
+    "receipt 24 output path/hash are not both present or both null",
+    "receipt 24 output missing/unsafe/hash mismatch",
+    "tool output not consumed downstream: 75826be7996de95921ad657b91332cc78686db12463dffc5029ec715a47c6d83",
+    "failed invocation receipts present: 4c9b8be7ead678b6fbe69fc0d092d77f82aa76458d6c270653c2ecf788c7da38, 9722bf3e16a63600809403f1e45609be1cd816e4cfc00babe1e3346ba660c0cf, 04b4fbca0c65e14eef1d49b2087b8314c14b096a933e196fa406a884316ef868"
+  ],
+  "unconsumed_output_hashes": [
+    "75826be7996de95921ad657b91332cc78686db12463dffc5029ec715a47c6d83"
+  ],
+  "failed_receipts": [
+    "4c9b8be7ead678b6fbe69fc0d092d77f82aa76458d6c270653c2ecf788c7da38",
+    "9722bf3e16a63600809403f1e45609be1cd816e4cfc00babe1e3346ba660c0cf",
+    "04b4fbca0c65e14eef1d49b2087b8314c14b096a933e196fa406a884316ef868"
+  ]
+}

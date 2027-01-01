@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "renderer": "MotionSmith Stage.run / vendored new_piece.py / pinned thin Puppeteer host",
+  "root": "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c",
+  "output": "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c.png",
+  "time": 1.5,
+  "frame": 45,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "requested_samples": 2,
+  "motion_samples": "≥ px/3 per frame, 1–2",
+  "seconds_per_frame": 2.785,
+  "screenshot_bytes": 2200237,
+  "screenshot_sha256": "a7031f05c9d87105a419d17094719cbb991e80ef55fd6eecb949086209e46a8d",
+  "chrome": "/home/user/musecontent2/.tools/tmp/chromium",
+  "gpu": {
+    "webgl": true,
+    "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "motionConfig": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 90,
+    "duration": 3,
+    "shutter_degrees": 270,
+    "samples": "≥ px/3 per frame, 1–2",
+    "hdr": true,
+    "draft": true,
+    "fonts": [
+      {
+        "font": "800 90px \"Archivo\"",
+        "loaded": true
+      },
+      {
+        "font": "700 80px \"Noto Sans Arabic\"",
+        "loaded": true
+      }
+    ]
+  },
+  "page_errors": [],
+  "video_created": false
+}

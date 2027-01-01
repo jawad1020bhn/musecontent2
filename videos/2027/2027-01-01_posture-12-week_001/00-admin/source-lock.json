@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "plan_facts_only": true,
+  "locked_at": "2027-01-01T15:11:28Z",
+  "files": [
+    {
+      "path": "01-inputs/brief.json",
+      "sha256": "4d8fade2d91f41d629b26113ce1d39580ecd2bbcc7b731483b3bd4daadf40451"
+    },
+    {
+      "path": "01-inputs/script-source.json",
+      "sha256": "682933976fed0a0024569f5fb980cb6b88258c1c6270f55ccd02c7caf4ad4dba"
+    },
+    {
+      "path": "01-inputs/brief-approval-source.json",
+      "sha256": "7460cc147a3d6d5f45f32de96af8cb6aaf13e39cb928c8456df7a1d5a4496186"
+    },
+    {
+      "path": "00-admin/brief-approval.json",
+      "sha256": "7460cc147a3d6d5f45f32de96af8cb6aaf13e39cb928c8456df7a1d5a4496186"
+    },
+    {
+      "path": "00-admin/creative-render-authorization.json",
+      "sha256": "b1c31266e046d59b62d695b1d37e60abecc34d2b325b1e07411a8b0bb3212d99"
+    },
+    {
+      "path": "00-admin/audio-decision.json",
+      "sha256": "1f54f41aa8ff629e8fac37d275e396423589c4fa46b62ef009c0784987fe00fa"
+    },
+    {
+      "path": "00-admin/reference-level.json",
+      "sha256": "e1028fb489e3dc05ed61e85bd83ea821f977cc211b132457998a91d7c9a717d9"
+    }
+  ],
+  "root_manifest_sha256": "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7",
+  "harness_manifest_sha256": "245575c75b60f56b2c747d4354a7ccc35a2d7f22042a383eed2c941fb92464e2"
+}

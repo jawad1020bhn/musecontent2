@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/user/musecontent2/skills/motionsmith/scripts/contact_sheet.py", line 16, in <module>
+    from PIL import Image, ImageDraw, ImageFont
+ModuleNotFoundError: No module named 'PIL'

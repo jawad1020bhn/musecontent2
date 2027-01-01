@@ -2,31 +2,255 @@
   "version": "1.0",
   "shots": [
     {
-      "scene": "example-title",
-      "shot_code": "S04",
-      "composition": "title-card",
+      "scene": "example-01",
+      "shot_code": "S01",
+      "composition": "example-composition-01",
       "camera": "static",
       "transition_in": "cut",
       "visual_subject": "EXAMPLE_ONLY",
-      "motion_verb": "hold",
+      "motion_verb": "move",
       "text_words": [
         "EXAMPLE_ONLY"
       ],
-      "duration_s": 1,
+      "duration_s": 1.5,
       "real_asset_seconds": 0
     },
     {
-      "scene": "example-next",
-      "shot_code": "S01",
-      "composition": "wide",
+      "scene": "example-02",
+      "shot_code": "S02",
+      "composition": "example-composition-02",
       "camera": "static",
       "transition_in": "cut",
-      "visual_subject": "replace",
+      "visual_subject": "EXAMPLE_ONLY",
       "motion_verb": "move",
       "text_words": [
-        "replace"
+        "EXAMPLE_ONLY"
       ],
-      "duration_s": 1,
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-03",
+      "shot_code": "S03",
+      "composition": "example-composition-03",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-04",
+      "shot_code": "S04",
+      "composition": "example-composition-04",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-05",
+      "shot_code": "S05",
+      "composition": "example-composition-05",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-06",
+      "shot_code": "S06",
+      "composition": "example-composition-06",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-07",
+      "shot_code": "S07",
+      "composition": "example-composition-07",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-08",
+      "shot_code": "S08",
+      "composition": "example-composition-08",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-09",
+      "shot_code": "S09",
+      "composition": "example-composition-09",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-10",
+      "shot_code": "S10",
+      "composition": "example-composition-10",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-11",
+      "shot_code": "S11",
+      "composition": "example-composition-11",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-12",
+      "shot_code": "S12",
+      "composition": "example-composition-12",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-13",
+      "shot_code": "S13",
+      "composition": "example-composition-13",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-14",
+      "shot_code": "S14",
+      "composition": "example-composition-14",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-15",
+      "shot_code": "S15",
+      "composition": "example-composition-15",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-16",
+      "shot_code": "S16",
+      "composition": "example-composition-16",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-17",
+      "shot_code": "S17",
+      "composition": "example-composition-17",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 1.5,
+      "real_asset_seconds": 0
+    },
+    {
+      "scene": "example-18",
+      "shot_code": "S18",
+      "composition": "example-composition-18",
+      "camera": "static",
+      "transition_in": "cut",
+      "visual_subject": "EXAMPLE_ONLY",
+      "motion_verb": "move",
+      "text_words": [
+        "EXAMPLE_ONLY"
+      ],
+      "duration_s": 3.5,
       "real_asset_seconds": 0
     }
   ]

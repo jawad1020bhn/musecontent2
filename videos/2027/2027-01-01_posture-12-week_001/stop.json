@@ -1,0 +1,28 @@
+{
+  "trigger_id": "S-08",
+  "evidence_paths": [
+    "04-design/style-frames/style-frames.json",
+    "04-design/style-frames/validation.json",
+    "04-design/style-frames/contact-sheet.jpg",
+    "00-admin/style-frames-stop-report.md",
+    "00-admin/trace.jsonl"
+  ],
+  "exact_question": "Approve direction A/B/C?",
+  "options": [
+    {
+      "id": "A",
+      "label": "A — Clinical Mint",
+      "description": "Mint clinical scan: right-weighted silhouette, horizontal lab-scan texture, and a low exercise name."
+    },
+    {
+      "id": "B",
+      "label": "B — Amber Blueprint",
+      "description": "Amber blueprint: flipped left silhouette, warm diagonal drafting grid, large ring, and a high exercise name."
+    },
+    {
+      "id": "C",
+      "label": "C — Ice Scan",
+      "description": "Ice scan: centered silhouette, cool vertical light shaft, nested scan arcs, and large typography."
+    }
+  ]
+}

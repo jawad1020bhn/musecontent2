@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "previous_log": "videos/2027/2027-01-01_posture-12-week_001/00-admin/invocation-log-pre-reconcile.json",
+  "log": "videos/2027/2027-01-01_posture-12-week_001/00-admin/invocation-log.json",
+  "log_sha256": "9aa0c57db95a8f2064ea29d7adcce5ed91d17cdda6317c502e7b34890d55789c",
+  "trace_receipts": 39,
+  "entries": 58,
+  "added_receipt_ids": [
+    "4b380166a0fc5a551e5e22a85a4c15804f64fd1c36ec4f44b2dd1e82ff2c528b",
+    "9722bf3e16a63600809403f1e45609be1cd816e4cfc00babe1e3346ba660c0cf",
+    "04b4fbca0c65e14eef1d49b2087b8314c14b096a933e196fa406a884316ef868",
+    "e96660033fa6ecbe3d71c810a919e2d143c753f6b28f05b5810203821b3fbb8a",
+    "dc49ee69f88954cd429d3206ca5144a1562a0c056201ad89a36d4221a6fadbad",
+    "8da25cfe8cf01355d3c7e0ca4fdd23e6bc9d0d7ee88ed434c8d1bfaaa4f2e6a4",
+    "f29735f210103bf20a818e6f8c518e1875172ac157a694c40cfa2cd94e00189d",
+    "82fc72ce95b9e4c45eab9c252811817fdd990b57031ddff528a3e44adfa40c8e",
+    "caafe3d90d52ae129c1f9e2d1151e58fb8363ebccf9ac15fad7c5fc42b552f86",
+    "380d6e854ab7d4dfb785dee8807c709805103a22d09ff8fea8f5a2afee71031f",
+    "f5a6c772820c0027d84a692076fbe0c7f7d66658e44995bd3f877d3e61555bd6",
+    "183342da5e27cf9eb049182f5bafd528ee586f2d923c43fe92c30d83d28fb55c",
+    "75826be7996de95921ad657b91332cc78686db12463dffc5029ec715a47c6d83",
+    "b4eeea22b57aadcdf809ae2387c40f394733fa3eba8bc128a5f2298e254d20ef",
+    "d8ca53d5e311fc048c36510707d602c1adcfcbb8a8fef54adb8fec528d1752ea",
+    "58ba92478cbfb8b6cbf5c8f8c33817c4b8404aa4d157a947d1c642f9ec581644",
+    "1b76c1a294a312ee4189fdaa314f6cca25d1817dc219723a60f69749aede711f",
+    "f5a152e27333b6a38880b3e9930b1553a44fbcd93f110bc94ea4b06f2013fe4b"
+  ],
+  "failed_receipt_ids": [
+    "4c9b8be7ead678b6fbe69fc0d092d77f82aa76458d6c270653c2ecf788c7da38",
+    "9722bf3e16a63600809403f1e45609be1cd816e4cfc00babe1e3346ba660c0cf",
+    "04b4fbca0c65e14eef1d49b2087b8314c14b096a933e196fa406a884316ef868"
+  ],
+  "run_verify": "test-output/run-verify-final3.raw.json",
+  "run_verify_sha256": "b22843c0c7fed9ba6cd058e251f61fe78fae65cb364e213dbbbd6305aecab908",
+  "style_approval_recorded": false,
+  "video_created": false,
+  "audio_created": false
+}

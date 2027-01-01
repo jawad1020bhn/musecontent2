@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "dry_run": false,
+  "directions": 3,
+  "pngs": 6,
+  "output": "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-frames/style-frames.json",
+  "video_created": false,
+  "audio_created": false
+}

@@ -4,5 +4,5 @@
   "install_report": "install_report.json",
   "chromium_proof": "probes/chromium-proof.png",
   "motionsmith_frame": "probes/motionsmith-frame.png",
-  "seconds_per_frame": 3.168
+  "seconds_per_frame": 2.952
 }

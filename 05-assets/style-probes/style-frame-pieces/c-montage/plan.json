@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_frames": 90,
+  "mode": "kinetic",
+  "audio": "forbidden",
+  "safe_area": {
+    "x": 72,
+    "y": 280,
+    "width": 936,
+    "height": 1170
+  },
+  "hits": [
+    {
+      "time": 1.5,
+      "amplitude": 1,
+      "role": "ring lands"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "style-direction-probe",
+      "start_frame": 0,
+      "end_frame": 90,
+      "intent": "Direction C Ice Scan montage probe",
+      "action": "Perform the drawn hero object and land the whole-line text",
+      "text": "Chest-Supported Row",
+      "transition": {
+        "kind": "end",
+        "carrier": ""
+      }
+    }
+  ],
+  "format": "reel"
+}

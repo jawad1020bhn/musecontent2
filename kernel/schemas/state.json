@@ -81,8 +81,8 @@
         },
         "duration_s": {
           "type": "number",
-          "minimum": 15,
-          "maximum": 15
+          "minimum": 10,
+          "maximum": 60
         },
         "platform": {
           "type": "string",

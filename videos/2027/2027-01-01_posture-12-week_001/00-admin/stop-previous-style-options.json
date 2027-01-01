@@ -1,0 +1,30 @@
+{
+  "trigger_id": "S-08",
+  "evidence_paths": [
+    "04-design/style-options/style-options.json",
+    "04-design/style-options/contact-sheet.jpg",
+    "00-admin/design-gate.raw.json",
+    "00-admin/style-contact-sheet-receipt.raw.json",
+    "00-admin/style-contact-sheet-ffmpeg-receipt.raw.json",
+    "00-admin/invocation-log.json"
+  ],
+  "exact_question": "Which corrected style pair should I lock for scene 1 and scene 8: hook A + montage A, hook B + montage B, hook C + montage C, any other pair, or revise? Your choice will be recorded only as a hash-bound human approval for the exact PNGs; no scenes or video will be built before then.",
+  "options": [
+    {
+      "id": "hook-a-montage-a",
+      "label": "hook-a-montage-a"
+    },
+    {
+      "id": "hook-b-montage-b",
+      "label": "hook-b-montage-b"
+    },
+    {
+      "id": "hook-c-montage-c",
+      "label": "hook-c-montage-c"
+    },
+    {
+      "id": "revise-style",
+      "label": "revise-style"
+    }
+  ]
+}

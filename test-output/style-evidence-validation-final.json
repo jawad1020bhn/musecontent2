@@ -1,0 +1,149 @@
+{
+  "ok": true,
+  "errors": [],
+  "rows": [
+    {
+      "id": "hook-a-v2",
+      "group": "candidates",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "hook-b-v2",
+      "group": "candidates",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "hook-c-v2",
+      "group": "candidates",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "montage-a-v2",
+      "group": "candidates",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "montage-b-v2",
+      "group": "candidates",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "montage-c-v2",
+      "group": "candidates",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "hook-a",
+      "group": "superseded_drafts",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "hook-b",
+      "group": "superseded_drafts",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "hook-c",
+      "group": "superseded_drafts",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    },
+    {
+      "id": "montage-a",
+      "group": "superseded_drafts",
+      "checks": {
+        "path": true,
+        "sha256": true,
+        "report_hash": true,
+        "dimensions": true,
+        "report_ok": true,
+        "samples": true,
+        "page_errors": true,
+        "video_created": true
+      }
+    }
+  ],
+  "style_approval_recorded": false,
+  "video_created": false,
+  "audio_created": false
+}

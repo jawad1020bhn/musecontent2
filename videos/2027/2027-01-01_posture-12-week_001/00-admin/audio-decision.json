@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "decision": "SFX ONLY",
+  "music": false,
+  "voice": false,
+  "synthesis": false,
+  "allowed_ledger_ids": [
+    "sfx-whoosh",
+    "sfx-impact",
+    "sfx-riser",
+    "sfx-tick",
+    "sfx-crowd-swell",
+    "sfx-whistle"
+  ],
+  "silence": "Designed between hits; not empty or a silent-by-default deliverable",
+  "mux": {
+    "codec": "aac",
+    "sample_rate_hz": 48000,
+    "loudnorm": "-14 LUFS"
+  }
+}

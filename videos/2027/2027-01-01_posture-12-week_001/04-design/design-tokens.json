@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "world": "dark",
+  "palette": {
+    "background": "#0b1218",
+    "surface": "#263b45",
+    "ink": "#eef5f2",
+    "muted": "#91a8ae",
+    "correction": "#65f2c2"
+  },
+  "type_scale_px": {
+    "arabic_display": 96,
+    "arabic_secondary": 70,
+    "english_exercise": 72,
+    "safe_margin": 72
+  },
+  "spacing": [
+    72,
+    96,
+    120,
+    160
+  ],
+  "safe_zones": {
+    "frame": {
+      "x": 72,
+      "y": 72,
+      "width": 936,
+      "height": 1776
+    },
+    "text": {
+      "x": 72,
+      "y": 280,
+      "width": 936,
+      "height": 1170
+    }
+  },
+  "motion": {
+    "fps": 30,
+    "scene_seconds": [
+      1.2,
+      3.5
+    ],
+    "montage_seconds": 1.2,
+    "max_samples": 2,
+    "arrival": "oversize_decelerate",
+    "land": "decelerate",
+    "leave": "accelerate"
+  }
+}

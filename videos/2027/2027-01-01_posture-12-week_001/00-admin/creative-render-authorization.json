@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "approver": "human owner",
+  "decision": "authorize",
+  "creative_render_authorized": true,
+  "run_dir": "videos/2027/2027-01-01_posture-12-week_001",
+  "authorized_at": "2027-01-01T15:03:55Z",
+  "scope": "this run only",
+  "authorization_source": "Human owner message in this conversation: first creative video authorized; installation proof already passed",
+  "audio_decision": {
+    "music": false,
+    "voice": false,
+    "synthesis": false,
+    "sfx_only": true,
+    "allowed_ledger_ids": [
+      "sfx-whoosh",
+      "sfx-impact",
+      "sfx-riser",
+      "sfx-tick",
+      "sfx-crowd-swell",
+      "sfx-whistle"
+    ],
+    "ledger": "library/ledger.json",
+    "placement": "cuts, impacts and reveals; designed silence between hits"
+  },
+  "duration_seconds": 45,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "caption_language": "ar",
+  "required_approvals": [
+    "style hash-bound human approval",
+    "first-frame hash-bound human approval",
+    "publish hash-bound human approval"
+  ],
+  "notes": "This file records the owner authorization; it does not approve style, first frame, critic score, or publication."
+}

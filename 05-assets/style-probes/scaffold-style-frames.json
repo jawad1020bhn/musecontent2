@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2027-01-01T16:53:15Z",
+  "template_sha256": "1cea9d66a9777cf3b112762f21dad37b5b94a578b89d03ca00c88503c19aeb9d",
+  "base_tokens_sha256": "edd60437b8b6a30b9a7dca77afb48b678b28a6e4e96efa92bdf213c12d43f50b",
+  "renderer": "MotionSmith Stage.run; pinned single-frame probe only",
+  "video_created": false,
+  "audio_created": false,
+  "directions": [
+    {
+      "id": "A",
+      "name": "Clinical Mint",
+      "description": "Mint clinical scan: right-weighted silhouette, horizontal lab-scan texture, and a low exercise name.",
+      "tokens_path": "04-design/style-frames/tokens-a.json",
+      "tokens_sha256": "08159f1da3fc409adab3671da8767745a168dbce239e699d47cc4ebd85c1214c"
+    },
+    {
+      "id": "B",
+      "name": "Amber Blueprint",
+      "description": "Amber blueprint: flipped left silhouette, warm diagonal drafting grid, large ring, and a high exercise name.",
+      "tokens_path": "04-design/style-frames/tokens-b.json",
+      "tokens_sha256": "0ed21f9e894e29f9ae630bb195d596c6bd8a52a16066736e0c81e7416ece3b74"
+    },
+    {
+      "id": "C",
+      "name": "Ice Scan",
+      "description": "Ice scan: centered silhouette, cool vertical light shaft, nested scan arcs, and large typography.",
+      "tokens_path": "04-design/style-frames/tokens-c.json",
+      "tokens_sha256": "a09eaeb4f1f772b3798f303afe94469ab35a502379b5866c4c97ac0350a14faa"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "a-hook",
+      "direction": "A",
+      "direction_name": "Clinical Mint",
+      "kind": "hook",
+      "exercise": null,
+      "piece_dir": "05-assets/style-probes/style-frame-pieces/a-hook",
+      "piece_js_sha256": "2f050d5b4400b68c1d669cf6689bb8bc31abd7ee107d567d882b50b1c9fc5460",
+      "plan_sha256": "6dcb9faabbfdc25edc0d2a112a23268a1f73902739e408cac60a321b623e134b",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "tokens_path": "04-design/style-frames/tokens-a.json",
+      "tokens_sha256": "08159f1da3fc409adab3671da8767745a168dbce239e699d47cc4ebd85c1214c",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "a-montage",
+      "direction": "A",
+      "direction_name": "Clinical Mint",
+      "kind": "montage",
+      "exercise": "row",
+      "piece_dir": "05-assets/style-probes/style-frame-pieces/a-montage",
+      "piece_js_sha256": "a84da0eab7dd0b33fb25dd4e5101828c928623dc822d9ec5dcfd51d76068b184",
+      "plan_sha256": "fd6ff7f7497ebe467bb703f0bcd54fc1cfaa45baff6ea9ba21ab6da868b89852",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "tokens_path": "04-design/style-frames/tokens-a.json",
+      "tokens_sha256": "08159f1da3fc409adab3671da8767745a168dbce239e699d47cc4ebd85c1214c",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "b-hook",
+      "direction": "B",
+      "direction_name": "Amber Blueprint",
+      "kind": "hook",
+      "exercise": null,
+      "piece_dir": "05-assets/style-probes/style-frame-pieces/b-hook",
+      "piece_js_sha256": "154a3b968ac938330679f50d49c6eaeaaa1578e00eb373855dd3e5e123c823de",
+      "plan_sha256": "845ea80afef1db9a006d4a73fb3524d0dc8dff29b81b9207d615ff3d3eefffc1",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "tokens_path": "04-design/style-frames/tokens-b.json",
+      "tokens_sha256": "0ed21f9e894e29f9ae630bb195d596c6bd8a52a16066736e0c81e7416ece3b74",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "b-montage",
+      "direction": "B",
+      "direction_name": "Amber Blueprint",
+      "kind": "montage",
+      "exercise": "row",
+      "piece_dir": "05-assets/style-probes/style-frame-pieces/b-montage",
+      "piece_js_sha256": "1103c785b6604f2714fd259c03ea84fecc2dbab25b14915aa79b20b29ca48f71",
+      "plan_sha256": "d5345f8c2b7c4e19ca30e67b42e0d5c1e38df882a970a34e6dbb1f06a5205c45",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "tokens_path": "04-design/style-frames/tokens-b.json",
+      "tokens_sha256": "0ed21f9e894e29f9ae630bb195d596c6bd8a52a16066736e0c81e7416ece3b74",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "c-hook",
+      "direction": "C",
+      "direction_name": "Ice Scan",
+      "kind": "hook",
+      "exercise": null,
+      "piece_dir": "05-assets/style-probes/style-frame-pieces/c-hook",
+      "piece_js_sha256": "66b79f8ab429eff60d650e495dfdacf6438fbaa54c2a0b64371cbbd812593ee6",
+      "plan_sha256": "1a7d8c278f61fc7eadd3ad95272ff11d43dfd9ed6a701d6ee3b045c15f31ae3d",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "tokens_path": "04-design/style-frames/tokens-c.json",
+      "tokens_sha256": "a09eaeb4f1f772b3798f303afe94469ab35a502379b5866c4c97ac0350a14faa",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    },
+    {
+      "id": "c-montage",
+      "direction": "C",
+      "direction_name": "Ice Scan",
+      "kind": "montage",
+      "exercise": "row",
+      "piece_dir": "05-assets/style-probes/style-frame-pieces/c-montage",
+      "piece_js_sha256": "60c1a971b01fc201e40f236dce483f39151de268438cb3dfab8b8756808deea0",
+      "plan_sha256": "f357c28454456c2a240b4e26a24434e972c01e3215f5f94d65f0011d98fa0247",
+      "index_sha256": "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+      "tokens_path": "04-design/style-frames/tokens-c.json",
+      "tokens_sha256": "a09eaeb4f1f772b3798f303afe94469ab35a502379b5866c4c97ac0350a14faa",
+      "arabic_font_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+      "archivo_font_sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "source": "drawn-in-code"
+    }
+  ]
+}

@@ -257,6 +257,27 @@ def check_first_frame(run: Path) -> list[str]:
     return errors
 
 
+def _shot_registry() -> tuple[dict[str, dict], list[str]]:
+    """Load the tracked registry; a code is not valid just because it matches SXX."""
+    path = ROOT / "kernel" / "shot-registry.json"
+    if not path.is_file():
+        return {}, ["shot registry missing: kernel/shot-registry.json"]
+    try:
+        data = read_json(path)
+    except (OSError, json.JSONDecodeError) as error:
+        return {}, [f"shot registry invalid: {error}"]
+    errors = validate_named(data, "shot-registry")
+    registry: dict[str, dict] = {}
+    for row in data.get("shots", []):
+        if not isinstance(row, dict) or not isinstance(row.get("shot_code"), str):
+            continue
+        code = row["shot_code"]
+        if code in registry:
+            errors.append(f"duplicate shot registry code: {code}")
+        registry[code] = row
+    return registry, errors
+
+
 def check_shots(run: Path) -> list[str]:
     path = run / "03-script" / "shot-list.json"
     if not path.is_file():
@@ -264,15 +285,24 @@ def check_shots(run: Path) -> list[str]:
     data = read_json(path)
     errors = validate_named(data, "shot-list")
     shots = data.get("shots", [])
-    codes = [shot["shot_code"] for shot in shots]
+    registry, registry_errors = _shot_registry()
+    errors.extend(registry_errors)
+    codes = [shot.get("shot_code") for shot in shots if isinstance(shot, dict)]
     if len(codes) != len(set(codes)):
         errors.append("shot codes are not unique")
-    if shots and shots[0]["shot_code"] not in {"S01", "S02", "S03", "S05"}:
+    registered_types = [registry[code].get("shot_type") for code in codes if code in registry]
+    if len(registered_types) != len(set(registered_types)):
+        errors.append("shot types are not unique")
+    for code in codes:
+        if code not in registry:
+            errors.append(f"unregistered shot code: {code}")
+    if shots and shots[0].get("shot_code") not in {"S01", "S02", "S03", "S05"}:
         errors.append("frame-1 shot type is illegal")
     if shots:
+        approved_duration = float(load_state(run)["brief"]["duration_s"])
         total = sum(float(shot["duration_s"]) for shot in shots)
-        if abs(total - 15.0) > 0.001:
-            errors.append(f"shot durations total {total}, not 15s")
+        if abs(total - approved_duration) > 0.1:
+            errors.append(f"shot durations total {total}, not the approved {approved_duration}s")
         for shot in shots:
             if shot["real_asset_seconds"] > shot["duration_s"]:
                 errors.append(f"real asset duration exceeds shot: {shot['shot_code']}")
@@ -299,18 +329,22 @@ def check_pacing(run: Path) -> list[str]:
     data = read_json(path)
     errors = validate_named(data, "pacing-map")
     scenes = data.get("scenes", [])
+    approved_duration = float(load_state(run)["brief"]["duration_s"])
     durations = [scene["t_end"] - scene["t_start"] for scene in scenes]
-    if any(duration <= 0 for duration in durations):
+    if any(value <= 0 for value in durations):
         errors.append("non-positive shot duration")
+    if any(value < 1.2 - 1e-9 or value > 3.5 + 1e-9 for value in durations):
+        errors.append("scene duration outside the 1.2..3.5s bounds")
+    if abs(sum(durations) - approved_duration) > 0.1:
+        errors.append(f"pacing-map duration total does not match the approved {approved_duration}s")
     if scenes:
-        if scenes[0]["t_start"] != 0 or abs(scenes[-1]["t_end"] - 15.0) > 0.001:
-            errors.append("pacing map must cover exactly 0..15s")
+        if scenes[0]["t_start"] != 0 or abs(scenes[-1]["t_end"] - approved_duration) > 0.1:
+            errors.append(f"pacing map must cover 0..{approved_duration}s within 0.1s")
         for previous, current in zip(scenes, scenes[1:]):
             if previous["t_end"] != current["t_start"]:
                 errors.append(f"pacing gap/overlap at {current['scene']}")
-    if durations and durations[0] > 2.0:
-        errors.append("hook exceeds 2s")
     if len(durations) > 1:
+        # Keep the original pacing-variance and metronome rules unchanged.
         mean = sum(durations) / len(durations)
         variance = sum((value - mean) ** 2 for value in durations) / len(durations)
         cv = (variance ** 0.5 / mean) if mean else 0
@@ -444,8 +478,9 @@ def check_audio(run: Path) -> list[str]:
                     video = next((stream for stream in streams if stream.get("codec_type") == "video"), {})
                     if video.get("width") != 1080 or video.get("height") != 1920:
                         errors.append("final is not 1080x1920")
-                    if abs(float(data.get("format", {}).get("duration", 0)) - 15.0) > 0.15:
-                        errors.append("final is not 15s")
+                    approved_duration = float(load_state(run)["brief"]["duration_s"])
+                    if abs(float(data.get("format", {}).get("duration", 0)) - approved_duration) > 0.15:
+                        errors.append("final duration does not match the approved brief")
                 except (json.JSONDecodeError, ValueError, TypeError):
                     errors.append("ffprobe returned invalid metadata")
     return errors

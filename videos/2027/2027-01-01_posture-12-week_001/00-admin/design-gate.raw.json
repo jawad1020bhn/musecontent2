@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "stage": "DESIGN",
+  "results": [
+    {
+      "check": "required_artifacts",
+      "pass": false,
+      "errors": [
+        "required artifact missing/empty: 04-design/style-approval.json"
+      ]
+    },
+    {
+      "check": "check_style",
+      "pass": false,
+      "errors": [
+        "human approval missing for style: /home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-approval.json"
+      ]
+    },
+    {
+      "check": "check_placeholders",
+      "pass": true,
+      "errors": []
+    }
+  ]
+}

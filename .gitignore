@@ -4,3 +4,9 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .DS_Store
+
+# Superseded local style drafts remain on disk as evidence, but are not deliverables.
+05-assets/style-probes/pieces/
+05-assets/style-probes/pieces-v2/
+05-assets/style-probes/contact-input-v2/
+videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/

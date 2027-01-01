@@ -1,0 +1,1150 @@
+{
+  "schema_version": "1.0",
+  "run_id": "posture-12-week-001",
+  "approved": false,
+  "style_approval_recorded": false,
+  "video_created": false,
+  "audio_created": false,
+  "receipt_count": 21,
+  "failed_receipt_ids": [
+    "4c9b8be7ead678b6fbe69fc0d092d77f82aa76458d6c270653c2ecf788c7da38"
+  ],
+  "candidate_count": 6,
+  "superseded_draft_count": 4,
+  "path_convention": "evidence_paths are repository-relative; receipt output_path remains run-relative as recorded by run.py",
+  "entries": [
+    {
+      "tool": "motionsmith-style-scaffold",
+      "status": "fired-with-evidence",
+      "receipt_id": "0f663f7f5f44e90d95d5b659a616de500ef4ccaf1f95c022cc70b9427e32e89e",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "05-assets/style-probes/build_style_probes.py"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/05-assets/style-probes/piece-template.js",
+        "/home/user/musecontent2/skills/motionsmith/scripts/new_piece.py",
+        "/home/user/musecontent2/library/assets/NotoSansArabic.ttf",
+        "/home/user/musecontent2/library/assets/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "49f1e4f2a40284b7c85ca7dbf85f6d0328b90475ea39c3857ff0dee3674f1e95",
+        "efac649d1530d4dcd5181bd301850d6866e8aaeead2be4e34024ce4f85127706",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0001-20270101T151257918270Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0001-20270101T151257918270Z.log"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "subsequent single-frame MotionSmith probe renders",
+      "reason": "Code-only MotionSmith probe scaffolding; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe",
+      "status": "fired-with-evidence",
+      "receipt_id": "6512a2f0cee5cfd9b98fe64a55bb47e5e2997c1136fcbf5395f8d64fc1b7908f",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces/hook-a",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-a/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "089f7fd70742a5a275db73b6b4016283bb83acaad77c3b82ca9162f864c132b1",
+        "f0175f0a8ffaa5874239798e5ae031e868360719a9c0644c7d372fd2160e69c6",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0002-20270101T151311616634Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0002-20270101T151311616634Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a.png"
+      ],
+      "output_path": "04-design/style-options/hook-a.png",
+      "output_sha256": "5ff9f89ae10314ebb1e84cc12e7091b4dd03acd1f1f51c9a64cdcbb3d9b7332e",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe",
+      "status": "fired-with-evidence",
+      "receipt_id": "7e1d3a220be9f99e532586abd1a8a013b493275b3ce59f17157ed1c1ba4140b2",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces/hook-b",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-b/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "72d3cbda537ebba24c54dcde91eb92b307e67fd8a0e6077537f9bdd96e63070e",
+        "5f24cfb5de7080c60a98478cc537447f35c5e2d9750dd7879cc9d0ef12520bac",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0003-20270101T151328513150Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0003-20270101T151328513150Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b.png"
+      ],
+      "output_path": "04-design/style-options/hook-b.png",
+      "output_sha256": "18f4c59f349546f1fd1cca167a5883bb1bde71134fd4d5eef4e81268df0c7ea0",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe",
+      "status": "fired-with-evidence",
+      "receipt_id": "92619daf59ef0aebe67a3eb1b518f37b403ed0b2578a6d18807dd141b3142209",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces/hook-c",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/hook-c/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "03e68495c9f71c21cc8cd437fbfa72e15e56a2615ff4330110ae29e62848ade5",
+        "86812539a838844786e9d03e09fb8495f5d7dab96fe92a4fd65d1601dec7f4ee",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0004-20270101T151332091790Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0004-20270101T151332091790Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c.png"
+      ],
+      "output_path": "04-design/style-options/hook-c.png",
+      "output_sha256": "a7031f05c9d87105a419d17094719cbb991e80ef55fd6eecb949086209e46a8d",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe",
+      "status": "fired-with-evidence",
+      "receipt_id": "d58de76a00960a002118e91ce7cc701311a878ca996eb92cca4bf6c116d4366f",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces/montage-a",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces/montage-a/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "8467bbff2bb350fb10835b5c8d209173dc4cdb2f8cd5aa50002ddea3ade16bcc",
+        "72e6555586be00dfda7959a8136cfbbbdb7eb2ede0e91cd9c2b5e0b9e2bc9b88",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0005-20270101T151335649985Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0005-20270101T151335649985Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a.png"
+      ],
+      "output_path": "04-design/style-options/montage-a.png",
+      "output_sha256": "4919e5c0da771190f1b9e13c2927272a93d7fc2222d3a5a42c3a08bbe879f356",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-style-scaffold-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "21216307d5abe2537746056c53d6b8a3eb61ba11e81a424b9c134ea264eeb07c",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "05-assets/style-probes/build_style_probes_v2.py"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/05-assets/style-probes/build_style_probes_v2.py",
+        "/home/user/musecontent2/05-assets/style-probes/piece-template-v2.js",
+        "/home/user/musecontent2/skills/motionsmith/scripts/new_piece.py",
+        "/home/user/musecontent2/library/assets/NotoSansArabic.ttf",
+        "/home/user/musecontent2/library/assets/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "388891753c781425480b08737fb5749f9b9d781c814e821f4323a6609b1ae67e",
+        "09080691f24243202025c0a288f580a74b6a12506febac3375796b6ed858dc73",
+        "efac649d1530d4dcd5181bd301850d6866e8aaeead2be4e34024ce4f85127706",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0006-20270101T151357355371Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0006-20270101T151357355371Z.log"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "subsequent single-frame MotionSmith probe renders",
+      "reason": "Code-only MotionSmith probe scaffolding; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "3b1bf3765df386dcb17820bd788f673f88c5e7d81e5bfca52945bebf72aed286",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces-v2/hook-a-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a-v2.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-a-v2/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "1d88413b717f1f41dd012fdf3e8a50ac822aa20d135415a0e5867d22cb1c0695",
+        "f0175f0a8ffaa5874239798e5ae031e868360719a9c0644c7d372fd2160e69c6",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0007-20270101T151401531622Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0007-20270101T151401531622Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a-v2.png"
+      ],
+      "output_path": "04-design/style-options/hook-a-v2.png",
+      "output_sha256": "bfb92b6016a2fe2a6abd1a6fcb1c6654c36b007f00db14fa31a0bca317e2cfd0",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "13883fd541042a0f7cd7ad0f246d27744b8043f76f89977a469792cb1715a59c",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces-v2/hook-b-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b-v2.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-b-v2/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "ea83d6343eaad63795f8f37413464b5bf52e45b1ab3db2684069d59995165131",
+        "5f24cfb5de7080c60a98478cc537447f35c5e2d9750dd7879cc9d0ef12520bac",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0008-20270101T151411240766Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0008-20270101T151411240766Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b-v2.png"
+      ],
+      "output_path": "04-design/style-options/hook-b-v2.png",
+      "output_sha256": "28f147c00211b526f7615d71609ce07f43ff171f5f44ac5a908ff8af6f6bf901",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "43915a80f3d31241d9022496ee359bddb3b66d2126fc38d226ea55164ab6abd5",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces-v2/hook-c-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c-v2.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/hook-c-v2/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "9f5ded50932be29d09d9008b69f94e8b76f69ac13d1bb0541a52ca73596762ea",
+        "86812539a838844786e9d03e09fb8495f5d7dab96fe92a4fd65d1601dec7f4ee",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0009-20270101T151414795339Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0009-20270101T151414795339Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c-v2.png"
+      ],
+      "output_path": "04-design/style-options/hook-c-v2.png",
+      "output_sha256": "5ad22f66348756e418ee9ea9a1329fa5077b773545c07592a8542b2c55ecc395",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "5196cca7e942f857125552a9e1d0658325a434d9c6d72ed7583d3fccdba69811",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces-v2/montage-a-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a-v2.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-a-v2/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "b94d9b5eb424f0b7358100c587d126ca96ab851b0a958047d36003ffb2b2433b",
+        "72e6555586be00dfda7959a8136cfbbbdb7eb2ede0e91cd9c2b5e0b9e2bc9b88",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0010-20270101T151418354527Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0010-20270101T151418354527Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a-v2.png"
+      ],
+      "output_path": "04-design/style-options/montage-a-v2.png",
+      "output_sha256": "4919e5c0da771190f1b9e13c2927272a93d7fc2222d3a5a42c3a08bbe879f356",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "5eb01f48830acfda928267217b6442cbfa791a493d12f7fff4c06010ae696522",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces-v2/montage-b-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-b-v2.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-b-v2/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "b0072a3503aa201883a9f9018eb1082c57c0a4b7ad7f98905de854586ed3e4b8",
+        "08e6fdf2cbc5efdf4747f46f27250a466dca632b591e212f03063afc276f40bd",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0011-20270101T151421944227Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0011-20270101T151421944227Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-b-v2.png"
+      ],
+      "output_path": "04-design/style-options/montage-b-v2.png",
+      "output_sha256": "1abcefc7a49d7c0c4a217e1875774d56cd717a835ed5869ff970332be2561a9f",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "motionsmith-single-frame-style-probe-v2",
+      "status": "fired-with-evidence",
+      "receipt_id": "1bcbd8a5569bc511cdfd5d642c62d89a00b84dbc8ef9980933f8fc3403a17fb0",
+      "exit_code": 0,
+      "argv": [
+        "node",
+        "kernel/motionsmith_probe.mjs",
+        "--root",
+        "05-assets/style-probes/pieces-v2/montage-c-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-c-v2.png",
+        "--time",
+        "1.5"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/kernel/motionsmith_probe.mjs",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/piece.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/plan.json",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/index.html",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/kit/stage.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/kit/motion-math.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/kit/postfx-glsl.js",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/assets/fonts/NotoSansArabic.ttf",
+        "/home/user/musecontent2/05-assets/style-probes/pieces-v2/montage-c-v2/assets/fonts/Archivo-VF.ttf"
+      ],
+      "input_hashes": [
+        "efd57b46ec523bb1189a7d703d1d581c9a325c28251f032a2e013b3cefc53a70",
+        "8edef67f347baf630fc911fe9506fa9cf593dc3101e0a71809e2ba51ede6b814",
+        "07be27eaf59f240f3b2dc18781067ccde3d8ee0550da216e0b4f0ecdd87f87b4",
+        "c9d785ba4e3dc80129d6dd45f2d58734b48b10811fc638a9faa87beda8c0870d",
+        "a9ffe1af1579b848fc7231bf94a8cfa7612b6cd481840a0646856318c67bc1e2",
+        "cb55dec8827537af93e702905bda7983c04da75d7c46747475747027e6ab010f",
+        "a7b770d753925499e3821ac1c8fe1d1a2a6411f493e3865871c8fdef659090da",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0012-20270101T151425567916Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0012-20270101T151425567916Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-c-v2.png"
+      ],
+      "output_path": "04-design/style-options/montage-c-v2.png",
+      "output_sha256": "3520a6c22c298c6bbedce73b90273cc278f7abe8c7b47786fb51578b268ad881",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+      "reason": "Rendered one 1080x1920 style PNG through MotionSmith Stage.run; no video or audio output."
+    },
+    {
+      "tool": "arena-token-lock",
+      "status": "fired-with-evidence",
+      "receipt_id": "0b7f4734efa5b3d983aa37c017b654e1f5046111b97cb964bc6eac60efdb22d0",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "kernel/run.py",
+        "lock",
+        "--run-dir",
+        "videos/2027/2027-01-01_posture-12-week_001",
+        "--tokens",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/design-tokens.json"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/design-tokens.json"
+      ],
+      "input_hashes": [
+        "edd60437b8b6a30b9a7dca77afb48b678b28a6e4e96efa92bdf213c12d43f50b"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0013-20270101T151449406295Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0013-20270101T151449406295Z.log"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json, DESIGN gate",
+      "reason": "Locked the design-token hash; no creative output."
+    },
+    {
+      "tool": "motionsmith-contact-sheet",
+      "status": "fired-with-evidence_failed",
+      "receipt_id": "4c9b8be7ead678b6fbe69fc0d092d77f82aa76458d6c270653c2ecf788c7da38",
+      "exit_code": 1,
+      "argv": [
+        "python3",
+        "skills/motionsmith/scripts/contact_sheet.py",
+        "05-assets/style-probes/contact-input-v2",
+        "--out",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+        "--cols",
+        "3",
+        "--tile",
+        "240"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/skills/motionsmith/scripts/contact_sheet.py",
+        "/home/user/musecontent2/05-assets/style-probes/contact-input-v2/hook-a-v2.png",
+        "/home/user/musecontent2/05-assets/style-probes/contact-input-v2/hook-b-v2.png",
+        "/home/user/musecontent2/05-assets/style-probes/contact-input-v2/hook-c-v2.png",
+        "/home/user/musecontent2/05-assets/style-probes/contact-input-v2/montage-a-v2.png",
+        "/home/user/musecontent2/05-assets/style-probes/contact-input-v2/montage-b-v2.png",
+        "/home/user/musecontent2/05-assets/style-probes/contact-input-v2/montage-c-v2.png"
+      ],
+      "input_hashes": [
+        "7c4cc723ba6b3080a349d3dabb74e59a4c0e22d977162d17c598babea363e6e9",
+        "bfb92b6016a2fe2a6abd1a6fcb1c6654c36b007f00db14fa31a0bca317e2cfd0",
+        "28f147c00211b526f7615d71609ce07f43ff171f5f44ac5a908ff8af6f6bf901",
+        "5ad22f66348756e418ee9ea9a1329fa5077b773545c07592a8542b2c55ecc395",
+        "4919e5c0da771190f1b9e13c2927272a93d7fc2222d3a5a42c3a08bbe879f356",
+        "1abcefc7a49d7c0c4a217e1875774d56cd717a835ed5869ff970332be2561a9f",
+        "3520a6c22c298c6bbedce73b90273cc278f7abe8c7b47786fb51578b268ad881"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0014-20270101T151502618346Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0014-20270101T151502618346Z.log"
+      ],
+      "output_path": "04-design/style-options/contact-sheet.jpg",
+      "output_sha256": null,
+      "downstream_consumer": "stop report",
+      "reason": "Failed optional Pillow contact-sheet attempt; no output was produced. The failure remains in the receipt chain and is not waived.",
+      "output_missing_at_receipt": true
+    },
+    {
+      "tool": "ffmpeg-contact-sheet",
+      "status": "fired-with-evidence",
+      "receipt_id": "86916ef64a411a5a282b9e198c2e3a28b96c2ffb22a7ae67bb57f216a6f14a58",
+      "exit_code": 0,
+      "argv": [
+        "/home/user/musecontent2/.tools/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-y",
+        "-i",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a-v2.png",
+        "-i",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b-v2.png",
+        "-i",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c-v2.png",
+        "-i",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a-v2.png",
+        "-i",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-b-v2.png",
+        "-i",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-c-v2.png",
+        "-filter_complex",
+        "[0:v]scale=270:480[a0];[1:v]scale=270:480[a1];[2:v]scale=270:480[a2];[3:v]scale=270:480[a3];[4:v]scale=270:480[a4];[5:v]scale=270:480[a5];[a0][a1][a2][a3][a4][a5]xstack=inputs=6:layout=0_0|270_0|540_0|0_480|270_480|540_480[out]",
+        "-map",
+        "[out]",
+        "-frames:v",
+        "1",
+        "-q:v",
+        "2",
+        "-update",
+        "1",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/.tools/venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-b-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-c-v2.png"
+      ],
+      "input_hashes": [
+        "0d709a0bed1a43f24cd2c420878c63afea4580671b6949ad19ed124572f3bc3d",
+        "bfb92b6016a2fe2a6abd1a6fcb1c6654c36b007f00db14fa31a0bca317e2cfd0",
+        "28f147c00211b526f7615d71609ce07f43ff171f5f44ac5a908ff8af6f6bf901",
+        "5ad22f66348756e418ee9ea9a1329fa5077b773545c07592a8542b2c55ecc395",
+        "4919e5c0da771190f1b9e13c2927272a93d7fc2222d3a5a42c3a08bbe879f356",
+        "1abcefc7a49d7c0c4a217e1875774d56cd717a835ed5869ff970332be2561a9f",
+        "3520a6c22c298c6bbedce73b90273cc278f7abe8c7b47786fb51578b268ad881"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0015-20270101T151526800871Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0015-20270101T151526800871Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg"
+      ],
+      "output_path": "04-design/style-options/contact-sheet.jpg",
+      "output_sha256": "f07f64078a3db34db020d6dbb647217d6bb31da310877c00f46b646d8b864ba3",
+      "downstream_consumer": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+      "reason": "Assembled the review sheet from existing PNGs with ffmpeg xstack; no new creative imagery or audio."
+    },
+    {
+      "tool": "style-options-manifest",
+      "status": "fired-with-evidence",
+      "receipt_id": "ea910fe1f898c43149476fd1815a0f795b56dcc7f8d06ccd4f573d07fcdbef3f",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "05-assets/style-probes/write_style_options.py"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/05-assets/style-probes/write_style_options.py",
+        "/home/user/musecontent2/05-assets/style-probes/scaffold.json",
+        "/home/user/musecontent2/05-assets/style-probes/scaffold-v2.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/design-tokens.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/00-admin/source-lock.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/01-inputs/brief.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/contact-sheet.jpg",
+        "/home/user/musecontent2/library/assets/NotoSansArabic.ttf",
+        "/home/user/musecontent2/library/assets/Archivo-VF.ttf",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-a-v2.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-b-v2.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/hook-c-v2.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-a-v2.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-b-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-b-v2.png.json",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-c-v2.png",
+        "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/montage-c-v2.png.json"
+      ],
+      "input_hashes": [
+        "1e0e7a7f388def86472c0b8d60cbb807feb37be6ab1fd97e86e4a44a731c848a",
+        "b677eb7d97ec771ace663c1095c8032a336fa137af8d4b765807bba2a3d14c85",
+        "e50e14c6e906b79846d28eff5e0f914e32d07ad7c4db0db3fdd7bac7b5c73798",
+        "edd60437b8b6a30b9a7dca77afb48b678b28a6e4e96efa92bdf213c12d43f50b",
+        "02da581cfa15168fa5bfb8aba7b4c049d96b801bf15fc42190b0944c3751ba31",
+        "4d8fade2d91f41d629b26113ce1d39580ecd2bbcc7b731483b3bd4daadf40451",
+        "f07f64078a3db34db020d6dbb647217d6bb31da310877c00f46b646d8b864ba3",
+        "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+        "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+        "5ff9f89ae10314ebb1e84cc12e7091b4dd03acd1f1f51c9a64cdcbb3d9b7332e",
+        "b67fdb9fdd458820a985e7d8eaae0efe59783a992e11d6cc9d8f1a8eabc6f9c8",
+        "18f4c59f349546f1fd1cca167a5883bb1bde71134fd4d5eef4e81268df0c7ea0",
+        "3e0c1dc5f99704dac5952448abbfb9768a824c2327831bde7e9ec3af4fcba3a8",
+        "a7031f05c9d87105a419d17094719cbb991e80ef55fd6eecb949086209e46a8d",
+        "58d784e562ed5ecd82c0d116e360372b573cac7fd035029829dd7b0c48314575",
+        "4919e5c0da771190f1b9e13c2927272a93d7fc2222d3a5a42c3a08bbe879f356",
+        "2b4d85ac584dba49cf37e312d67edae627be258ac9d6d16309e87faf1abfaaf6",
+        "bfb92b6016a2fe2a6abd1a6fcb1c6654c36b007f00db14fa31a0bca317e2cfd0",
+        "37c039dc253c069db9fbb92d8991142b2f658d3a3df1260ab70a4a722f9b6868",
+        "28f147c00211b526f7615d71609ce07f43ff171f5f44ac5a908ff8af6f6bf901",
+        "cb32d50e6a1b2d6f5adadfd62c63ff98e3810d9134a77c42945f3bc8646974e1",
+        "5ad22f66348756e418ee9ea9a1329fa5077b773545c07592a8542b2c55ecc395",
+        "12c8e5e9c7d0c8171e7041d7f358f4094e53a1dbc30ed4719e95df6ee97db7c1",
+        "4919e5c0da771190f1b9e13c2927272a93d7fc2222d3a5a42c3a08bbe879f356",
+        "59771a6e6f97eaefbc1effad072cc41e711a5593c9f191588ebb01b15aa610d7",
+        "1abcefc7a49d7c0c4a217e1875774d56cd717a835ed5869ff970332be2561a9f",
+        "bdbbd4adb55bfec018a24e314b99719af468c705e9ed87831b4929eed43e9eac",
+        "3520a6c22c298c6bbedce73b90273cc278f7abe8c7b47786fb51578b268ad881",
+        "222f9a99e1b384f5ffa4465ba1bffc8ac6aa3990d79bbac2e4f5e505b842f775"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0016-20270101T151553545875Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0016-20270101T151553545875Z.log"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "stop.json and human style review",
+      "reason": "Wrote the pending, hash-bound style review manifest; no human approval recorded."
+    },
+    {
+      "tool": "arena-bootstrap",
+      "status": "fired-with-evidence",
+      "receipt_id": "c3e7134f7d70e2ba3dff90ccc9aaa946255068c541c92d601c4ebf5bb57bd691",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "kernel/bootstrap.py",
+        "--install"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/MANIFEST.sha256",
+        "/home/user/musecontent2/locks/python-requirements.txt",
+        "/home/user/musecontent2/locks/node/package-lock.json"
+      ],
+      "input_hashes": [
+        "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7",
+        "3435c1f5a9ed8b337a27ca425d3dd734a4ef9f3928742c37f559bebe8b1015ca",
+        "955520c81d7908d1aa3b575b52d642cdeb3a0b50639ac824de5851b8061bc7b1"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0017-20270101T153504959489Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0017-20270101T153504959489Z.log",
+        "test-output/bootstrap-install-final.raw.log",
+        "test-output/bootstrap-install-receipt.raw.json"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "BOOTSTRAP gate and stop report",
+      "reason": "Authoritative installation/bootstrap evidence; not creative-render proof."
+    },
+    {
+      "tool": "arena-unit-tests",
+      "status": "fired-with-evidence",
+      "receipt_id": "bc96674dc851a44ad521d9d4143baee11880ccd36be8df2b616b341dc46cd721",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/tests/test_kernel.py",
+        "/home/user/musecontent2/kernel/gate.py",
+        "/home/user/musecontent2/MANIFEST.sha256"
+      ],
+      "input_hashes": [
+        "353813f97507fd5325ab0e4ad45c5a02c9f08c92c289d50ff6c1b8bce1200f1a",
+        "407bc2107ac94f39cfa76e6b545dd04eef72fc16450a53d4148309dea374b5e8",
+        "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0018-20270101T153518480456Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0018-20270101T153518480456Z.log",
+        "test-output/unit-tests-final.raw.log",
+        "test-output/unit-tests-receipt.raw.json"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "compatibility evidence and stop report",
+      "reason": "Validated compatibility and regression suite: 15/15 passed."
+    },
+    {
+      "tool": "arena-manifest-verify",
+      "status": "fired-with-evidence",
+      "receipt_id": "7c64291e05720bdfd80da3bbb5b619836bfa8d5cd8e6d5afd7472828037b9349",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "kernel/verify.py"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/MANIFEST.sha256"
+      ],
+      "input_hashes": [
+        "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0019-20270101T153523212543Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0019-20270101T153523212543Z.log",
+        "test-output/manifest-verify-final.raw.json",
+        "test-output/manifest-verify-receipt.raw.json"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "run initialization and stop report",
+      "reason": "Root covered-file manifest verification passed."
+    },
+    {
+      "tool": "arena-bootstrap-gate",
+      "status": "fired-with-evidence",
+      "receipt_id": "129cf4b3994fcb92c35f25a281177153e8648e35191f4cf1226c60aa881cb2d5",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "scripts/check_gates.py",
+        "--stage",
+        "BOOTSTRAP",
+        "--run-dir",
+        "videos/2027/2027-01-01_posture-12-week_001"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/install_report.json",
+        "/home/user/musecontent2/bootstrap.log",
+        "/home/user/musecontent2/MANIFEST.sha256"
+      ],
+      "input_hashes": [
+        "01dde79472c2be40a7e04125588e4d3ce9f97409d92aef30d5c83f3d291a4bb9",
+        "175f8f866f124ae393bc1790dfd551f5c0226fd12bfe5cbdd8236d13c85c6dca",
+        "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0020-20270101T153524938036Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0020-20270101T153524938036Z.log",
+        "test-output/bootstrap-gate-final.raw.json",
+        "test-output/bootstrap-gate-receipt.raw.json"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "stop.json",
+      "reason": "BOOTSTRAP gate passed with raw JSON evidence."
+    },
+    {
+      "tool": "arena-manifest-generate",
+      "status": "fired-with-evidence",
+      "receipt_id": "0d3080842c4cba156b4c839592d4b9e857ba17a242d79ba25e8ee04b72686f2f",
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "scripts/generate_manifest.py"
+      ],
+      "input_paths": [
+        "/home/user/musecontent2/MANIFEST.sha256",
+        "/home/user/musecontent2/kernel/gate.py",
+        "/home/user/musecontent2/tests/test_kernel.py"
+      ],
+      "input_hashes": [
+        "f9f1cc0bc2517f13e6fb0de3020c741904e71b050c47f02b96da41f7d471afb7",
+        "407bc2107ac94f39cfa76e6b545dd04eef72fc16450a53d4148309dea374b5e8",
+        "353813f97507fd5325ab0e4ad45c5a02c9f08c92c289d50ff6c1b8bce1200f1a"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0021-20270101T153545368399Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0021-20270101T153545368399Z.log",
+        "test-output/manifest-generate-receipt.raw.json"
+      ],
+      "output_path": null,
+      "output_sha256": null,
+      "downstream_consumer": "kernel/verify.py and run authentication",
+      "reason": "Regenerated the covered-file manifest without changing covered source bytes."
+    },
+    {
+      "tool": "style-options-manifest output binding",
+      "status": "fired-with-evidence",
+      "receipt_id": null,
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "05-assets/style-probes/write_style_options.py"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stdout-0016-20270101T151553545875Z.log",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/stderr-0016-20270101T151553545875Z.log"
+      ],
+      "output_path": "videos/2027/2027-01-01_posture-12-week_001/04-design/style-options/style-options.json",
+      "output_sha256": "529916c7215262ef0dc00be40e34b9a154132adc5fa4f5af83a029f1ede22544",
+      "downstream_consumer": "stop.json and human style review",
+      "reason": "Actual manifest output hash recorded separately; the original receipt had no declared output."
+    },
+    {
+      "tool": "style-options-manifest preflight",
+      "status": "fired-with-evidence_failed",
+      "receipt_id": null,
+      "exit_code": 2,
+      "argv": [
+        "python3",
+        "05-assets/style-probes/write_style_options.py"
+      ],
+      "evidence_paths": [],
+      "raw_output_persisted": false,
+      "downstream_consumer": null,
+      "reason": "Preflight rejected nonexistent montage-b.png and montage-c.png inputs before the writer ran; no receipt was appended. The corrected existing-input list then succeeded."
+    },
+    {
+      "tool": "file PNG verification",
+      "status": "fired-with-evidence_failed",
+      "receipt_id": null,
+      "exit_code": 127,
+      "argv": [
+        "file"
+      ],
+      "evidence_paths": [],
+      "raw_output_persisted": false,
+      "downstream_consumer": null,
+      "reason": "The file utility is unavailable in the sandbox. Python PNG/header/hash checks succeeded instead; the failed command is retained as an attempt, not hidden."
+    },
+    {
+      "tool": "scripts/check_gates.py --stage DESIGN",
+      "status": "fired-with-evidence_failed",
+      "receipt_id": null,
+      "exit_code": 1,
+      "argv": [
+        "python3",
+        "scripts/check_gates.py",
+        "--stage",
+        "DESIGN",
+        "--run-dir",
+        "videos/2027/2027-01-01_posture-12-week_001"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/design-gate.raw.json",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/design-gate.stderr.log"
+      ],
+      "output_sha256": "0a0108c1ed178fe873334f2f16e0ffdd4776bcb53eabc3b6ff6c31d227ae50a7",
+      "downstream_consumer": "stop.json",
+      "reason": "Expected fail-closed diagnostic: style-approval.json and human approval are absent; placeholder checks passed."
+    },
+    {
+      "tool": "kernel/verify.py --run-dir",
+      "status": "fired-with-evidence_failed",
+      "receipt_id": null,
+      "exit_code": 1,
+      "argv": [
+        "python3",
+        "kernel/verify.py",
+        "--run-dir",
+        "videos/2027/2027-01-01_posture-12-week_001"
+      ],
+      "evidence_paths": [
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/run-verify.raw.json",
+        "videos/2027/2027-01-01_posture-12-week_001/00-admin/run-verify.stderr.log"
+      ],
+      "output_sha256": "f435994b96ae4c8e245d018c15436637efd7899582718448bf32f305f7e8d96e",
+      "downstream_consumer": "stop report",
+      "reason": "Run verification remains red because failed receipt 14 has no output hash and is explicitly failed; no receipt was rewritten or waived."
+    },
+    {
+      "tool": "kernel/run.py init/reinit",
+      "status": "fired-with-evidence",
+      "receipt_id": null,
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "kernel/run.py",
+        "init",
+        "--run-dir",
+        "videos/2027/2027-01-01_posture-12-week_001",
+        "--run-id",
+        "posture-12-week-001"
+      ],
+      "evidence_paths": [
+        "test-output/run-reinit.raw.json",
+        "test-output/run-reinit.stderr.log"
+      ],
+      "downstream_consumer": "BOOTSTRAP and style checkpoint",
+      "reason": "Reinitialized the approved 45-second run after the compatibility manifest was verified."
+    },
+    {
+      "tool": "style PNG/report hash validation",
+      "status": "fired-with-evidence",
+      "receipt_id": null,
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "style-evidence-validation-final"
+      ],
+      "evidence_paths": [
+        "test-output/style-evidence-validation-final.json"
+      ],
+      "output_path": "test-output/style-evidence-validation-final.json",
+      "output_sha256": "f86ffbb694ad3c3d90d870c43f25656ee647012cd289e76018d366ca22155027",
+      "downstream_consumer": "stop report and human style review",
+      "reason": "Validated all six corrected candidates and four superseded drafts against PNG dimensions, report hashes, sample counts, page errors, and video_created flags."
+    },
+    {
+      "tool": "Instagram reference fetch",
+      "status": "not_required",
+      "reason": "Not required: Instagram is outside the sandbox allowlist; the human-supplied level description is preserved in 00-admin/reference-level.json."
+    },
+    {
+      "tool": "JSON and forbidden-artifact validation",
+      "status": "fired-with-evidence",
+      "receipt_id": null,
+      "exit_code": 0,
+      "argv": [
+        "python3",
+        "json-and-artifact-check"
+      ],
+      "evidence_paths": [],
+      "downstream_consumer": "stop report",
+      "reason": "Sequential rerun parsed all run/test JSON and confirmed no style approval, first-frame approval, final MP4, or critic raw output."
+    },
+    {
+      "tool": "music, voice, or audio synthesis",
+      "status": "not_required",
+      "reason": "Not required and prohibited by the final SFX-only audio decision; no audio was generated."
+    },
+    {
+      "tool": "parallel JSON validation preflight",
+      "status": "fired-with-evidence_failed",
+      "receipt_id": null,
+      "exit_code": 1,
+      "argv": [
+        "python3",
+        "json-validation-while-concurrent-write"
+      ],
+      "evidence_paths": [],
+      "raw_output_persisted": false,
+      "downstream_consumer": null,
+      "reason": "A validation read raced a concurrent manifest-write and saw an empty file; the sequential rerun passed. No result from the raced read was used."
+    },
+    {
+      "tool": "Pillow retry",
+      "status": "not_required",
+      "reason": "Not required: the locked environment lacks Pillow and the ffmpeg fallback succeeded; the failed Pillow receipt remains evidence."
+    },
+    {
+      "tool": "full MotionSmith video render",
+      "status": "not_required",
+      "reason": "Not reached before human style approval; no MP4 exists."
+    },
+    {
+      "tool": "final scene build",
+      "status": "not_required",
+      "reason": "Not reached before human style approval; only standalone style probes exist."
+    },
+    {
+      "tool": "MotionMaxxing critic",
+      "status": "not_required",
+      "reason": "Not reached at this checkpoint; no critic score or verdict is claimed."
+    },
+    {
+      "tool": "first-frame approval",
+      "status": "not_required",
+      "reason": "Not reached; style approval must be resolved first."
+    },
+    {
+      "tool": "publish gate and final package",
+      "status": "not_required",
+      "reason": "Not reached; no final video or publish package exists."
+    },
+    {
+      "tool": "claim of a clean full-run verification",
+      "status": "not_required",
+      "reason": "Not permitted: the preserved failed contact-sheet receipt makes run verification fail closed."
+    }
+  ],
+  "audit": {
+    "root_manifest_verify": {
+      "exit_code": 0,
+      "receipt_id": "7c64291e05720bdfd80da3bbb5b619836bfa8d5cd8e6d5afd7472828037b9349",
+      "raw": "test-output/manifest-verify-final.raw.json"
+    },
+    "bootstrap_gate": {
+      "exit_code": 0,
+      "receipt_id": "129cf4b3994fcb92c35f25a281177153e8648e35191f4cf1226c60aa881cb2d5",
+      "raw": "test-output/bootstrap-gate-final.raw.json"
+    },
+    "run_verify": {
+      "exit_code": 1,
+      "raw": "videos/2027/2027-01-01_posture-12-week_001/00-admin/run-verify.raw.json",
+      "failed_receipt_ids": [
+        "4c9b8be7ead678b6fbe69fc0d092d77f82aa76458d6c270653c2ecf788c7da38"
+      ],
+      "raw_sha256": "f435994b96ae4c8e245d018c15436637efd7899582718448bf32f305f7e8d96e",
+      "receipts": 21
+    },
+    "design_gate": {
+      "exit_code": 1,
+      "raw": "videos/2027/2027-01-01_posture-12-week_001/00-admin/design-gate.raw.json",
+      "missing": [
+        "04-design/style-approval.json",
+        "human style approval"
+      ]
+    }
+  },
+  "style_evidence_validation": {
+    "path": "test-output/style-evidence-validation-final.json",
+    "sha256": "f86ffbb694ad3c3d90d870c43f25656ee647012cd289e76018d366ca22155027",
+    "ok": true
+  }
+}

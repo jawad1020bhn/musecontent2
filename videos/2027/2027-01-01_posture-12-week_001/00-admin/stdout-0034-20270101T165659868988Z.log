@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "stop": "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/stop.json",
+  "stop_sha256": "6591a1f6d0a9f3943da254fde8c9181a0e1452a67ae417d7d2ae8c179419ff91",
+  "previous_stop": "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/00-admin/stop-previous-style-options.json",
+  "previous_stop_sha256": "b528580711ee19c5a6cb3813e3356badb5b2e9ded3767093666d8417162748fe",
+  "report": "/home/user/musecontent2/videos/2027/2027-01-01_posture-12-week_001/00-admin/style-frames-stop-report.md",
+  "report_sha256": "f615642a243b74f75aeeb29afab09237c443a410f9eafe8b032d82974f73b2de",
+  "manifest_sha256": "6914c53e19af6447c190c883ab54e5cffd314c9ccf2dc821ff61522edd09185b",
+  "validation_sha256": "22569a85d58ad15f9f4f336454958ae7ba6d460613f6e897977e908ba6f28b24",
+  "style_approval_recorded": false,
+  "video_created": false,
+  "audio_created": false
+}
